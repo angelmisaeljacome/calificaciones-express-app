@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>APP calculo promedio</title>
     <link rel="stylesheet" href=".\styles.css">
-    <script src=".\script.js"></script>
+    <script src=".\scriptAltas.js"></script>
+    <script src=".\scriptBajas.js"></script>
+    <script src=".\scriptConsulta.js"></script>
 </head>
 
 <body>
     <main>
         <h1>Calculo promedio ponderado</h1>
-        <div id="formulario">
+        <div class="tarjeta" id="formulario">
             <h2>Datos</h2>
             <div id="datos-alumno">
-                <h3>Datos del alumno</h3>
-                <div id="campos-alumno">
+                <h3>Datos personales del alumno</h3>
+                <div class="grupo-campos" id="campos-alumno">
                     <div class="campo" id="campo-matricula">
                         <label for="matricula">Matricula:</label>
                         <input type="text" id="matricula" name="matricula">
@@ -26,28 +27,18 @@
                         <label for="nombre-alumno">Nombre:</label>
                         <input type="text" id="nombre-alumno" name="nombreAlumno">
                     </div>
-
-
-                    
-
-
-
                 </div>
-                <div id="botones-alumno">
+                <div class="contenedor-botones" id="botones-alumno">
                     <button id="boton-guardar-alumno" onclick="guardarAlumno()">Guardar</button>
-                    
                 </div>
                 <div id="resultado-promedio">
                     <label for="promedio">Promedio:</label>
                     <span id="promedio">--</span>
                 </div>
             </div>
-
-
-
             <div id="datos-experiencia">
                 <h3>Datos de la Experiencia</h3>
-                <div id="campos-experiencia">
+                <div class="grupo-campos" id="campos-experiencia">
                     <div class="campo" id="campo-nombre-experiencia">
                         <label for="nombre-experiencia">Nombre:</label>
                         <input type="text" id="nombre-experiencia" name="nombreExperiencia">
@@ -55,25 +46,26 @@
                     <div class="campo" id="campo-creditos">
                         <label for="creditos">Creditos:</label>
                         <input type="number" id="creditos" name="creditos" min="1" max="10"
-                            oninput="if (this.value < 1) this.value = 1; if (this.value > 10) this.value = 10;"
+                            oninput="if (this.value !== '') { if (this.value < 1) this.value = 1; if (this.value > 10) this.value = 10; }"
+                            onblur="if (this.value === '') this.value = 1;"
                             onkeydown="return !['e', 'E', '+', '-'].includes(event.key)">
                     </div>
                     <div class="campo" id="campo-calificacion">
                         <label for="calificacion">Calificacion:</label>
                         <input type="number" id="calificacion" name="calificacion" min="6" max="10"
-                            oninput="if (this.value < 6) this.value = 6; if (this.value > 10) this.value = 10;"
+                            oninput="if (this.value !== '') { if (this.value < 6) this.value = 6; if (this.value > 10) this.value = 10; }"
+                            onblur="if (this.value === '') this.value = 6;"
                             onkeydown="return !['e', 'E', '+', '-'].includes(event.key)">
                     </div>
                 </div>
-                <div id="botones-experiencia">
+                <div class="contenedor-botones" id="botones-experiencia">
                     <button id="boton-agregar" onclick="agregarExperiencia()">Agregar</button>
                 </div>
-
             </div>
         </div>
-        <div id="experiencias-cursadas">
+        <div class="tarjeta" id="experiencias-cursadas">
             <h2>Experiencias cursadas</h2>
-            <div id="contenedor-tabla-experiencias-cursadas">
+            <div class="contenedor-tabla" id="contenedor-tabla-experiencias-cursadas">
                 <table id="tabla-experiencias-cursadas">
                     <caption>Tabla experiencias cursadas</caption>
                     <thead>
@@ -90,44 +82,42 @@
                             <td>10</td>
                         </tr>
                     </tbody>
-
                 </table>
-
             </div>
-            <div id="botones-experiencias-cursadas">
+            <div class="contenedor-botones" id="botones-experiencias-cursadas">
                 <button id="boton-calcular-promedio" onclick="calcularPromedio()">Calcular Promedio</button>
-                <button id="boton-eliminar-experiencia" onclick="eliminarExperiencia()">Eliminar</button>
+                <button class="boton-eliminar" id="boton-eliminar-experiencia"
+                    onclick="eliminarExperiencia()">Eliminar</button>
             </div>
         </div>
     </main>
     <aside>
-        <div id="contenedor-tabla-alumnos">
-            <h2>Alumnos registrados</h2>
-            <table id="tabla-alumnos">
-                <caption>Alumnos registrados</caption>
-                <thead>
-                    <tr>
-                        <th>Matricula</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>S24013376</td>
-                    </tr>
-                    <tr>
-                        <td>S24017383</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-        </div>
-        <div id="botones-tabla-alumnos">
-            <button id="boton-ver-datos-alumno" onclick="verDatosAlumno()">Ver datos</button>
-            <button id="boton-eliminar-alumno" onclick="eliminarAlumno()">Eliminar</button>
+        <div class="tarjeta">
+            <div class="contenedor-tabla" id="contenedor-tabla-alumnos">
+                <h2>Alumnos registrados</h2>
+                <table id="tabla-alumnos">
+                    <caption>Alumnos registrados</caption>
+                    <thead>
+                        <tr>
+                            <th>Matricula</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>S24013376</td>
+                        </tr>
+                        <tr>
+                            <td>S24017383</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="contenedor-botones" id="botones-tabla-alumnos">
+                <button id="boton-ver-datos-alumno" onclick="verDatosAlumno()">Ver datos</button>
+                <button class="boton-eliminar" id="boton-eliminar-alumno" onclick="eliminarAlumno()">Eliminar</button>
+            </div>
         </div>
     </aside>
-
 </body>
 
 </html>

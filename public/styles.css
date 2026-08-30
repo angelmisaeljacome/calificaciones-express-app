@@ -1,223 +1,215 @@
 /* --- RESETEO Y VARIABLES GLOBAL --- */
 :root {
-  --primary-color: #2563eb;
-  --primary-hover: #1d4ed8;
-  --danger-color: #dc2626;
-  --danger-hover: #b91c1c;
-  --bg-body: #f1f5f9;
-  --bg-card: #ffffff;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --radius: 8px;
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --danger-color: #dc2626;
+    --danger-hover: #b91c1c;
+    --bg-body: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --radius: 8px;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 body {
-  background-color: var(--bg-body);
-  color: var(--text-main);
-  padding: 2rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 /* Layout responsivo: Principal (Main) + Lateral (Aside) */
 @media (min-width: 850px) {
-  body {
-    grid-template-columns: 2.5fr 1fr;
-  }
+    body {
+        grid-template-columns: 2.5fr 1fr;
+    }
 }
 
 /* --- ENCABEZADOS DE NIVEL --- */
 h1 {
-  font-size: 1.75rem;
-  color: var(--text-main);
-  margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
 }
 
 h2 {
-  font-size: 1.3rem;
-  color: var(--text-main);
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 0.5rem;
-  margin-bottom: 1rem;
+    font-size: 1.3rem;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
 }
 
 h3 {
-  font-size: 1.1rem;
-  color: var(--primary-color);
-  margin-top: 1rem;
-  margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-top: 1rem;
+    margin-bottom: 0.8rem;
 }
 
 /* --- TARJETAS / CONTENEDORES PRINCIPALES --- */
-#formulario, 
-#experiencias-cursadas, 
-aside {
-  background-color: var(--bg-card);
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  margin-bottom: 1.5rem;
+.tarjeta {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    margin-bottom: 1.5rem;
 }
 
 /* --- FORMULARIOS E INPUTS --- */
-#campos-alumno, 
-#campos-experiencia {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  margin-bottom: 1rem;
+.grupo-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 
 .campo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
 label {
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-muted);
 }
 
 input {
-  padding: 0.6rem;
-  border: 1px solid var(--border-color);
-  border-radius: calc(var(--radius) - 2px);
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 /* --- PROMEDIO RESALTADO --- */
 #resultado-promedio {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: #eff6ff;
-  padding: 0.6rem 1rem;
-  border-radius: calc(var(--radius) - 2px);
-  border: 1px solid #bfdbfe;
-  margin-top: 1rem;
-  width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #eff6ff;
+    padding: 0.6rem 1rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid #bfdbfe;
+    margin-top: 1rem;
+    width: fit-content;
 }
 
 #resultado-promedio label {
-  color: var(--primary-color);
+    color: var(--primary-color);
 }
 
 #promedio {
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-color);
 }
 
 /* --- BOTONES --- */
 button {
-  cursor: pointer;
-  padding: 0.6rem 1.2rem;
-  border: none;
-  border-radius: calc(var(--radius) - 2px);
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: background-color 0.2s, transform 0.1s;
-  background-color: var(--primary-color);
-  color: white;
+    cursor: pointer;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: calc(var(--radius) - 2px);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, transform 0.1s;
+    background-color: var(--primary-color);
+    color: white;
 }
 
 button:hover {
-  background-color: var(--primary-hover);
+    background-color: var(--primary-hover);
 }
 
 button:active {
-  transform: scale(0.98);
+    transform: scale(0.98);
 }
 
 /* Contenedores de botones */
-#botones-alumno,
-#botones-experiencia,
-#botones-experiencias-cursadas,
-#botones-tabla-alumnos {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
+.contenedor-botones {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
 }
 
 /* Botones de acción destructiva o eliminación */
-#boton-eliminar-experiencia,
-#boton-eliminar-alumno {
-  background-color: var(--danger-color);
+.boton-eliminar {
+    background-color: var(--danger-color);
 }
 
-#boton-eliminar-experiencia:hover,
-#boton-eliminar-alumno:hover {
-  background-color: var(--danger-hover);
+.boton-eliminar:hover {
+    background-color: var(--danger-hover);
 }
 
 /* --- TABLAS Y SELECCIÓN --- */
 table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 0.5rem;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
 }
 
 caption {
-  font-weight: 700;
-  text-align: left;
-  margin-bottom: 0.5rem;
-  color: var(--text-main);
-  display: none; /* Oculto ya que utilizas los <h2> para los títulos */
+    font-weight: 700;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    display: none;
+    /* Oculto ya que utilizas los <h2> para los títulos */
 }
 
-th, td {
-  padding: 0.75rem;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
 }
 
 th {
-  background-color: #f8fafc;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 tbody tr {
-  cursor: pointer;
-  transition: background-color 0.2s;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 tbody tr:hover {
-  background-color: #f8fafc;
+    background-color: #f8fafc;
 }
 
 tbody tr.selected {
-  background-color: #dbeafe !important;
-  outline: 1px solid #2563eb;
+    background-color: #dbeafe !important;
+    outline: 1px solid #2563eb;
 }
 
 
 /* Scroll horizontal si las tablas sobrepasan contenedores pequeños */
-#contenedor-tabla-experiencias-cursadas,
-#contenedor-tabla-alumnos {
-  overflow-x: auto;
+.contenedor-tabla {
+    overflow-x: auto;
 }
-

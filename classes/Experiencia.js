@@ -1,8 +1,12 @@
 export class Experiencia {
-    constructor(nombre, creditos, calificacion) {
-        this._nombre = nombre;
-        this._creditos = creditos;
-        this._calificacion = calificacion;
+    #nombre;
+    #creditos;
+    #calificacion;
+
+    constructor(nombre = "", creditos = null, calificacion = null) {
+        this.#nombre = nombre;
+        this.#creditos = creditos;
+        this.#calificacion = calificacion;
     }
 
     get nombre() { return this._nombre; }

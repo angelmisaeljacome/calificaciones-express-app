@@ -1,32 +1,35 @@
 export class Alumno {
+    #matricula;
+    #nombre;
+    #experiencias;
 
-    constructor(nombre, matricula, experiencias = []) {
-        this._nombre = nombre;
-        this._matricula = matricula;
-        this._experiencias = experiencias;
+    constructor(matricula = "", nombre = "", experiencias = []) {
+        this.#matricula = matricula;
+        this.#nombre = nombre;
+        this.#experiencias = experiencias;
     }
 
-    get nombre() { return this._nombre; }
+    get matricula() { return this.#matricula; }
 
-    get matricula() { return this._matricula; }
+    get nombre() { return this.#nombre; }
 
-    get experiencias() { return this._experiencias; }
+    get experiencias() { return this.#experiencias; }
 
     agregarExperiencia(experiencia) {
-        this._experiencias.push(experiencia);
+        this.#experiencias.push(experiencia);
     }
 
-    set nombre(nNombre) { this._nombre = nNombre; }
+    set matricula(nMatricula) { this.#matricula = nMatricula; }
 
-    set matricula(nMatricula) { this._matricula = nMatricula; }
+    set nombre(nNombre) { this.#nombre = nNombre; }
 
-    set experiencias(nExperiencias) { this._experiencias = nExperiencias; }
+    set experiencias(nExperiencias) { this.#experiencias = nExperiencias; }
 
-    obtenerPromedio() {
+    get promedio() {
         let creditos = 0;
         let suma = 0;
 
-        for (let experiencia of this._experiencias) {
+        for (let experiencia of this.#experiencias) {
             suma += experiencia.calificacion * experiencia.creditos;
             creditos += experiencia.creditos;
         }
