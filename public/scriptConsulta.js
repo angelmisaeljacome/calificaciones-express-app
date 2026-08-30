@@ -1,4 +1,3 @@
-import { Alumno } from "../classes/Alumno";
 
 // Funcion usada para el resalte de la fila seleccionada en alguna tabla
 document.addEventListener('DOMContentLoaded', () => {
@@ -16,6 +15,42 @@ document.addEventListener('DOMContentLoaded', () => {
         // Marcar solo la fila cliqueada
         fila.classList.add('selected');
     });
+});
+
+// Agrega los event a los botones
+document.addEventListener("DOMContentLoaded", () => {
+    const btnVerDatosAlumno = document.getElementById("boton-ver-datos-alumno");
+
+    if (btnVerDatosAlumno) {
+        btnVerDatosAlumno.addEventListener("click", verDatosAlumno);
+    }
+
+    const btnCalcularPromedio = document.getElementById("boton-calcular-promedio");
+
+    if (btnCalcularPromedio) {
+        btnCalcularPromedio.addEventListener("click", calcularPromedio);
+    }
+    
+});
+
+// Funcion ligada a un event inicial
+// Funcion usada para pintar las matriculas en la tabla de alumnos registrados
+document.addEventListener('DOMContentLoaded' , async() => {
+    const matriculas = await obtenerMatriculas();
+
+    if(!matriculas || matriculas.length === 0){
+        alert("BD vacia");//Pendiente arreglar
+        return;
+    }
+
+    let cadena = '';
+
+    for (const matricula of matriculas) {
+        cadena += 
+        `<tr>   <td>${matricula}</td>   </tr>`;
+    }
+
+    document.querySelector("#tabla-alumnos tbody").innerHTML = cadena;
 });
 
 
@@ -55,6 +90,7 @@ async function obtenerDatosAlumno(matricula) {
 
 // Funcion usada para pintar los datos en los campos de datos personales
 // y en la tabla de experiencias cursadas/registradas
+// Funcion ligada a un button/event
 async function verDatosAlumno() {
     const filaSeleccionada = document.querySelector("#tabla-alumnos tbody tr.selected");
 
@@ -66,17 +102,17 @@ async function verDatosAlumno() {
     const matricula = filaSeleccionada.cells[0].textContent.trim();
     const alumno = await obtenerDatosAlumno(matricula);
 
-    document.getElementById("nombre-alumno").textContent = alumno.nombre;
-    document.getElementById("matricula").textContent = alumno.matricula;
+    document.getElementById("nombre-alumno").value = alumno.nombre;
+    document.getElementById("matricula").value = alumno.matricula;
 
 
-    if(alumno.experiencias.length === 0){
+    if(!alumno || alumno.experiencias.length === 0){
         return;
     }
     let cadena = '';
 
     for (const experiencia of alumno.experiencias) {
-        cadena = 
+        cadena += 
         `<tr>   <td>${experiencia.nombre}</td>
                 <td>${experiencia.creditos}</td>
                 <td>${experiencia.calificacion}</td> </tr>`;
@@ -86,6 +122,7 @@ async function verDatosAlumno() {
     document.querySelector("#tabla-experiencias-cursadas tbody").innerHTML = cadena;
 }
 
+// Se asigna su ejecucion al inicio de la pagina, para cargar odas las matriculas/alumnos registrados
 async function obtenerMatriculas() {
     
     // Incluimos la matrícula en la URL (Query Parameter)
@@ -114,31 +151,14 @@ async function obtenerMatriculas() {
     return matriculas;
 }
 
-// Funcion usada para pintar las matriculas en la tabla de alumnos registrados
-async function verAlumnos() {
-    const matriculas = obtenerMatriculas();
-
-    if(matriculas.length === 0){
-        return;
-    }
-
-    let cadena = '';
-
-    for (const matricula of matriculas) {
-        cadena = 
-        `<tr>   <td>${matricula}</td>   </tr>`;
-    }
-
-    document.querySelector("#tabla-alumnos tbody").innerHTML = cadena;
-}
-
-
+// Calcula el promedio del alumno con la matricula en el recuadro matricula del formulario
+// Funcion ligada a un button/event
 async function calcularPromedio() {
     const matricula = document.getElementById("matricula").value;
     const alumno = await obtenerDatosAlumno(matricula);
 
     if(!alumno){
-        alert("No se encontro el alumno");
+        alert("No se encontro el alumno, con la matricula del campo matricula");
         return;
     }
     

@@ -1,5 +1,80 @@
-import { Alumno } from "../classes/Alumno";
+// Agrega los event a los botones
+document.addEventListener("DOMContentLoaded", () => {
+    const btnGuardarAlumno = document.getElementById("boton-guardar-alumno");
+    const btnAgregarExperiencia = document.getElementById("boton-agregar-experiencia");
 
+    if (btnGuardarAlumno) {
+        btnGuardarAlumno.addEventListener("click", guardarAlumno);
+    }
+
+    if (btnAgregarExperiencia) {
+        btnAgregarExperiencia.addEventListener("click", agregarExperiencia);
+    }
+});
+
+// Agrega los event a los inputs
+document.addEventListener("DOMContentLoaded", () => {
+    const inputCreditos = document.getElementById("input-creditos");
+    const inputCalificacion = document.getElementById("input-calificacion");
+
+    if (inputCreditos) {
+
+        // Bloquear teclas no deseadas (e, E, +, -, .)
+        inputCreditos.addEventListener('keydown', (e) => {
+            if (['e', 'E', '+', '-', '.'].includes(e.key)) {
+                e.preventDefault();
+            }
+        });
+
+        // Controlar rangos al escribir
+        inputCreditos.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val !== '') {
+                const num = Number(val);
+                if (num < 1) e.target.value = 1;
+                if (num > 10) e.target.value = 10;
+            }
+        });
+
+        // Restaurar valor por defecto si se deja vacío
+        inputCreditos.addEventListener('blur', (e) => {
+            if (e.target.value === '') {
+                e.target.value = 1;
+            }
+        });
+
+    }
+
+    if (inputCalificacion) {
+
+        // Bloquear teclas no deseadas (e, E, +, -, .)
+        inputCalificacion.addEventListener('keydown', (e) => {
+            if (['e', 'E', '+', '-', '.'].includes(e.key)) {
+                e.preventDefault();
+            }
+        });
+
+        // Controlar rangos al escribir
+        inputCalificacion.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val !== '') {
+                const num = Number(val);
+                if (num < 6) e.target.value = 6;
+                if (num > 10) e.target.value = 10;
+            }
+        });
+
+        // Restaurar valor por defecto si se deja vacío
+        inputCalificacion.addEventListener('blur', (e) => {
+            if (e.target.value === '') {
+                e.target.value = 6;
+            }
+        });
+
+    }
+});
+
+// Validar datos personales
 function validarDatosPersonales() {
     const matricula = document.getElementById("matricula").value;
     const nombre = document.getElementById("nombre-alumno").value;
@@ -66,8 +141,8 @@ async function agregarExperiencia() {
     }
 
     const nombre = document.getElementById("nombre-experiencia").value;
-    const creditos = Number(document.getElementById("creditos").value);
-    const calificacion = Number(document.getElementById("calificacion").value);
+    const creditos = Number(document.getElementById("input-creditos").value);
+    const calificacion = Number(document.getElementById("input-calificacion").value);
 
     const respuesta = await fetch("/api/alumnos", {
         method: "POST",
@@ -91,3 +166,4 @@ async function agregarExperiencia() {
         alert("Ocurrió un error, Experiencia no guardada");
     }
 }
+

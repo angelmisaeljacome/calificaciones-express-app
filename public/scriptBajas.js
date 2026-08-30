@@ -1,5 +1,18 @@
-import { Alumno } from "../classes/Alumno";
+// Agrega los event a los botones
+document.addEventListener("DOMContentLoaded", () => {
+    const btnEliminarAlumno = document.getElementById("boton-eliminar-alumno");
+    const btnEliminarExperiencia = document.getElementById("boton-eliminar-experiencia");
 
+    if (btnEliminarAlumno) {
+        btnEliminarAlumno.addEventListener("click", eliminarAlumno);
+    }
+
+    if (btnEliminarExperiencia) {
+        btnEliminarExperiencia.addEventListener("click", eliminarExperiencia);
+    }
+});
+
+// Elimina un alumno por completo
 async function eliminarAlumno() {
     const filaSeleccionada = document.querySelector("#tabla-alumnos tbody tr.selected");
 
@@ -27,6 +40,7 @@ async function eliminarAlumno() {
     await verAlumnos();
 }
 
+// Elimina una experiencia educativa de un alumno
 async function eliminarExperiencia() {
     const filaSeleccionada = document.querySelector("#tabla-experiencias-cursadas tbody tr.selected");
 
