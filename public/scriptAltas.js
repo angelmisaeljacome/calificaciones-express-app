@@ -1,3 +1,5 @@
+import { pintarMatriculas, verDatosAlumno } from './scriptConsulta.js';
+
 // Agrega los event a los botones
 document.addEventListener("DOMContentLoaded", () => {
     const btnGuardarAlumno = document.getElementById("boton-guardar-alumno");
@@ -76,11 +78,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Validar datos personales
 function validarDatosPersonales() {
-    const matricula = document.getElementById("matricula").value;
+    const matricula = document.getElementById("input-matricula").value;
     const nombre = document.getElementById("nombre-alumno").value;
+
+    // Formato: S + 8 dígitos
+    const formatoMatricula = /^S\d{8}$/;
 
     if (matricula.trim().length === 0 || nombre.trim().length === 0) {
         alert("Complete los campos de datos personales");
+        return false;
+    }
+
+    if (!formatoMatricula.test(matricula.trim())) {
+        alert("La matrícula debe tener el formato S12345678");
         return false;
     }
 
@@ -94,7 +104,7 @@ async function guardarAlumno() {
         return;
     }
 
-    const matricula = document.getElementById("matricula").value;
+    const matricula = document.getElementById("input-matricula").value;
     const nombre = document.getElementById("nombre-alumno").value;
 
     const respuesta = await fetch("/api/alumnos", {
@@ -110,26 +120,25 @@ async function guardarAlumno() {
 
     const resultado = await respuesta.json();
 
-    console.log(resultado);
 
     if (respuesta.ok) {
+        await pintarMatriculas();
         alert(resultado.mensaje);
     } else {
-        alert("Ocurrió un error, alumno no guardado");
+        alert(resultado.mensaje);
     }
 }
 
 // Validar datos de la experiencia
 function validarDatosExperiencia() {
-    const nombre = document.getElementById("nombre-experiencia").value;
-    const creditos = Number(document.getElementById("creditos").value);
-    const calificacion = Number(document.getElementById("calificacion").value);
+    const nombre = document.getElementById("nombre-experiencia").value.trim();
+    const creditos = Number(document.getElementById("input-creditos").value);
+    const calificacion = Number(document.getElementById("input-calificacion").value);
 
-    if (nombre.trim().length === 0 || creditos === undefined || calificacion === undefined) {
+    if (nombre.length === 0 || creditos === "" || calificacion === "") {
         alert("Complete los campos de datos de la Experiencia");
         return false;
     }
-
     return true;
 }
 
@@ -140,17 +149,19 @@ async function agregarExperiencia() {
         return;
     }
 
-    const nombre = document.getElementById("nombre-experiencia").value;
+    const matricula = document.getElementById("input-matricula").value.trim();
+
+    const nombre = document.getElementById("nombre-experiencia").value.trim();
     const creditos = Number(document.getElementById("input-creditos").value);
     const calificacion = Number(document.getElementById("input-calificacion").value);
 
-    const respuesta = await fetch("/api/alumnos", {
-        method: "POST",
+    const respuesta = await fetch(`/api/alumnos/${encodeURIComponent(matricula)}/experiencias`, {
+        method: "PUT",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            nombre: nombre,
+            nombreExp: nombre,
             creditos: creditos,
             calificacion: calificacion
         })
@@ -158,12 +169,11 @@ async function agregarExperiencia() {
 
     const resultado = await respuesta.json();
 
-    console.log(resultado);
-
     if (respuesta.ok) {
+
         alert(resultado.mensaje);
+        await verDatosAlumno(document.getElementById("input-matricula").value);
     } else {
-        alert("Ocurrió un error, Experiencia no guardada");
+        alert(resultado.mensaje);
     }
 }
-

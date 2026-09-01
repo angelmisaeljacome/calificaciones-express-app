@@ -1,3 +1,5 @@
+import { pintarMatriculas, verDatosAlumno } from './scriptConsulta.js';
+
 // Agrega los event a los botones
 document.addEventListener("DOMContentLoaded", () => {
     const btnEliminarAlumno = document.getElementById("boton-eliminar-alumno");
@@ -16,13 +18,13 @@ document.addEventListener("DOMContentLoaded", () => {
 async function eliminarAlumno() {
     const filaSeleccionada = document.querySelector("#tabla-alumnos tbody tr.selected");
 
-    if(!filaSeleccionada){
+    if (!filaSeleccionada) {
         alert("Seleccione algun alumno en la tabla");
         return;
     }
 
     const matricula = filaSeleccionada.cells[0].textContent.trim();
-    
+
     // Incluimos la matrícula en la URL (Query Parameter)
     const respuesta = await fetch(`/api/alumnos/${encodeURIComponent(matricula)}`, {
         method: "DELETE",
@@ -31,27 +33,29 @@ async function eliminarAlumno() {
         }
     });
 
-    // Validamos si la respuesta del servidor fue exitosa
-    if (!respuesta.ok) {
-        alert("Ocurrió un error, datos no obtenidos");
-        return null;
-    }
+    const resultado = await respuesta.json();
 
-    await verAlumnos();
+    // Validamos si la respuesta del servidor fue exitosa
+    if (respuesta.ok) {
+        await pintarMatriculas();
+        alert(resultado.mensaje);
+    } else {
+        alert(resultado.mensaje);
+    }
 }
 
 // Elimina una experiencia educativa de un alumno
 async function eliminarExperiencia() {
     const filaSeleccionada = document.querySelector("#tabla-experiencias-cursadas tbody tr.selected");
 
-    if(!filaSeleccionada){
+    if (!filaSeleccionada) {
         alert("Seleccione alguna experiencia en la tabla");
         return;
     }
 
     const experiencia = filaSeleccionada.cells[0].textContent.trim();
-    const matricula = document.getElementById("matricula").value;
-    
+    const matricula = document.getElementById("input-matricula").value.trim();
+
     // Incluimos la matrícula en la URL (Query Parameter)
     const respuesta = await fetch(`/api/alumnos/${encodeURIComponent(matricula)}/experiencias/${encodeURIComponent(experiencia)}`, {
         method: "DELETE",
@@ -60,10 +64,13 @@ async function eliminarExperiencia() {
         }
     });
 
-    // Validamos si la respuesta del servidor fue exitosa
-    if (!respuesta.ok) {
-        alert("Ocurrió un error, datos no obtenidos");
-        return null;
-    }
+    const resultado = await respuesta.json();
 
+    // Validamos si la respuesta del servidor fue exitosa
+    if (respuesta.ok) {
+        await verDatosAlumno(matricula);
+        alert(resultado.mensaje);
+    } else {
+        alert(resultado.mensaje);
+    }
 }

@@ -1,20 +1,23 @@
+const Alumno = require("../classes/Alumno");
 const alumnoDao = require("../dao/alumnoDao");
 
 //Obtiene todos los alumnos
-exports.obtenerAlumnos = async (req, res) => {
+exports.obtenerMatriculas = async (req, res) => {
     try {
+        const matriculas = await alumnoDao.obtenerMatriculas();
 
-        const alumnos = await alumnoDao.obtenerAlumnos();
-
-
-        if (!alumnos) {
+        if (!matriculas) {
             return res.status(404).json({
                 ok: false,
-                mensaje: "No se encontraron alumnos registrados"
+                mensaje: "No se encontraron alumnos registrados",
             });
         }
 
-        res.json(alumnos);
+        return res.status(200).json({
+            ok: true,
+            mensaje: "Datos encontrados",
+            data: matriculas
+        });
 
     } catch (error) {
         return res.status(500).json({
@@ -26,7 +29,7 @@ exports.obtenerAlumnos = async (req, res) => {
 };
 
 // Obtiene los datos de un alumno
-exports.obtenerAlumno = async (req, res) => {
+exports.obtenerDatosAlumno = async (req, res) => {
     try {
         const matricula = req.params.matricula;
 
@@ -47,7 +50,59 @@ exports.obtenerAlumno = async (req, res) => {
             });
         }
 
-        res.json(alumno);
+        return res.status(200).json({
+            ok: true,
+            mensaje: "Datos encontrados",
+            data: alumno
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            ok: false,
+            mensaje: "Error en el servidor al intentar obtener los datos del alumno"
+        });
+    }
+};
+
+//Obtiene el promedio de un alumno
+exports.obtenerPromedio = async (req, res) => {
+    try {
+        const matricula = req.params.matricula;
+        if (!matricula) {
+            return res.status(400).json({
+                ok: false,
+                mensaje: "La matrícula es obligatoria"
+            });
+        }
+
+        const alumno = await alumnoDao.obtenerAlumno(matricula);
+
+        if (!alumno) {
+            return res.status(404).json({
+                ok: false,
+                mensaje: `No se encontró el alumno con la matrícula ${matricula}`
+            });
+        }
+
+        if (!alumno.experiencias?.experiencia) {
+            return res.status(404).json({
+                ok: false,
+                mensaje: `No hay experiencias para calcular promedio`
+            });
+        }
+
+        const alumnoConstruido = new Alumno(
+            alumno.matricula,
+            alumno.nombre,
+            alumno.experiencias?.experiencia || []
+        );
+
+        const promedio  = Number(alumnoConstruido.promedio).toFixed(1);
+        return res.status(200).json({
+            ok: true,
+            mensaje: "Datos encontrados",
+            data: promedio
+        });
 
     } catch (error) {
         return res.status(500).json({
@@ -58,10 +113,9 @@ exports.obtenerAlumno = async (req, res) => {
 };
 
 // Guarda los datos de un alumno
-exports.agregarAlumno = async (req, res) => {
+exports.guardarAlumno = async (req, res) => {
     try {
         const { matricula, nombre } = req.body;
-
 
         // Validación de matricula y nombre requeridos/obligatorios
         if (!matricula || !nombre) {
@@ -71,40 +125,58 @@ exports.agregarAlumno = async (req, res) => {
             });
         }
 
+        // Validacion formato correcto de matricula
+        // Formato: S + 8 dígitos
+        const formatoMatricula = /^S\d{8}$/;
+
+        if (!formatoMatricula.test(matricula.trim())) {
+            return res.status(400).json({
+                ok: false,
+                mensaje: "La matrícula debe tener el formato S12345678"
+            });
+        }
+
         // Validacion existente se sobreescribe los datos secundarios(todos excepto matricula)
         const alumnoExistente = await alumnoDao.obtenerAlumno(matricula);
 
         if (alumnoExistente) {
-            const alumnoActualizado = await alumnoDao.actualizarDatos(matricula, nombre);
+            const alumnoActualizado = await alumnoDao.actualizarDatos(req.body);
 
-            return res.status(201).json({
-                ok: true,
-                mensaje: `Datos actualizados para ${matricula}`
-            });
+            if (alumnoActualizado.ok) {
+                return res.status(201).json({
+                    ok: true,
+                    mensaje: "Datos actualizados"
+                });
+            }
         }
 
         // Crea el alumno
-        await alumnoDao.agregarAlumno(alumno);
+        const alumnoCreado = await alumnoDao.agregarAlumno(req.body);
 
-        res.status(201).json({
-            ok: true,
-            mensaje: "Alumno registrado correctamente"
-        });
+        if (alumnoCreado.ok) {
+            return res.status(201).json({
+                ok: true,
+                mensaje: "Alumno agregado correctamente"
+            });
+        } else {
+            return res.status(201).json({
+                ok: true,
+                mensaje: "Alumno no se pudo agregar"
+            });}
 
     } catch (error) {
         return res.status(500).json({
             ok: false,
-            mensaje: "Error en el servidor al guardar los datos del alumno"
+            mensaje: "holError en el servidor al guardar los datos del alumno"
         });
     }
 };
-
 
 // Agrega una experiencia
 exports.agregarExperiencia = async (req, res) => {
     try {
         const matricula = req.params.matricula;
-        const {nombreExp, creditos, calificacion } = req.body;
+        const { nombreExp, creditos, calificacion } = req.body;
 
         // Validación de datos requeridos/obligatorios
         if (!nombreExp || !creditos || !calificacion) {
@@ -133,7 +205,6 @@ exports.agregarExperiencia = async (req, res) => {
             });
         }
 
-
         // Validacion existente se sobreescribe los datos secundarios(todos excepto matricula)
         const experienciaExistente = await alumnoDao.obtenerExperiencia(matricula, nombreExp);
 
@@ -146,12 +217,14 @@ exports.agregarExperiencia = async (req, res) => {
         }
 
         // Agrega la experiencia
-        alumnoDao.agregarExperiencia(matricula, req.body);
+        const experienciaCreada = alumnoDao.agregarExperiencia(matricula, req.body);
 
-        res.status(201).json({
-            mensaje: "Experiencia agregada correctamente"
-        });
-
+        if (experienciaCreada.ok) {
+            return res.status(201).json({
+                ok: true,
+                mensaje: "Experiencia agregada correctamente"
+            });
+        }
     } catch (error) {
         return res.status(500).json({
             ok: false,
@@ -161,7 +234,7 @@ exports.agregarExperiencia = async (req, res) => {
 };
 
 // Elimina un alumno
-exports.eliminarExperiencia = async (req, res) => {
+exports.eliminarAlumno = async (req, res) => {
     try {
         const matricula = req.params.matricula;
 
@@ -185,13 +258,14 @@ exports.eliminarExperiencia = async (req, res) => {
         }
 
         // Elimina el alumno
-        await alumnoDao.eliminarAlumno(matricula);
+        const alumnoEliminado = await alumnoDao.eliminarAlumno(matricula);
 
-        res.status(200).json({
-            ok: true,
-            mensaje: "Alumno eliminado correctamente"
-        });
-
+        if (alumnoEliminado.ok) {
+            return res.status(200).json({
+                ok: true,
+                mensaje: "Alumno eliminado correctamente"
+            });
+        }
     } catch (error) {
         return res.status(500).json({
             ok: false,
@@ -235,12 +309,14 @@ exports.eliminarExperiencia = async (req, res) => {
         }
 
         // Elimina la experiencia
-        await alumnoDao.eliminarExperiencia(matricula, nombreExp);
+        const experienciaEliminada = await alumnoDao.eliminarExperiencia(matricula, nombreExp);
 
-        res.status(200).json({
-            ok: true,
-            mensaje: "Experiencia eliminada correctamente"
-        });
+        if (experienciaEliminada.ok) {
+            return res.status(200).json({
+                ok: true,
+                mensaje: "Experiencia eliminada correctamente"
+            });
+        }
 
     } catch (error) {
         return res.status(500).json({

@@ -1,0 +1,170 @@
+<alumnos>
+  <alumno>
+    <matricula>S24013788</matricula>
+    <nombre>Pedro Marquez saa</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>DESARROLLO SOFTWARE</nombre>
+        <creditos>6</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>DESARROLLO WEB</nombre>
+        <creditos>9</creditos>
+        <calificacion>7</calificacion>
+      </experiencia>
+    </experiencias>
+  </alumno>
+  <alumno>
+    <matricula>S24013766</matricula>
+    <nombre>Pedro Marqiez</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>BASES DE DATOS</nombre>
+        <creditos>6</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>BASES DE DATOS ||</nombre>
+        <creditos>6</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>INGLES 1</nombre>
+        <creditos>8</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>INGLES 2</nombre>
+        <creditos>5</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+    </experiencias>
+  </alumno>
+  <alumno>
+    <matricula>S24013376</matricula>
+    <nombre>Angel Misael Jacome Sanchez</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>LENGUA I</nombre>
+        <creditos>4</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>LENGUA II</nombre>
+        <creditos>4</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>LITERACIDAD DIGITAL</nombre>
+        <creditos>4</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PENSAMIENTO CRITICO PARA LA SOLUCION DE PROBLEMAS</nombre>
+        <creditos>4</creditos>
+        <calificacion>8</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>LECTURA Y ESCRITURA DE TEXTOS ACADEMICOS</nombre>
+        <creditos>4</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>FUNDAMENTOS DE TECNOLOGIAS DE INFORMACION</nombre>
+        <creditos>6</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>INTRODUCCION AL PENSAMIENTO COMPUTACIONAL</nombre>
+        <creditos>9</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>MATEMATICAS PARA LAS TECNOLOGIAS DE LA INFORMACION</nombre>
+        <creditos>8</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>ALGEBRA LINEAL</nombre>
+        <creditos>8</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>ALGORITMOS Y PROGRAMACION</nombre>
+        <creditos>9</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>MATEMATICAS DISCRETAS</nombre>
+        <creditos>8</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PROBABILIDAD Y ESTADISTICA</nombre>
+        <creditos>9</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>SISTEMAS ELECTRONICOS PARA TECNOLOGIAS DE LA INFORMACION</nombre>
+        <creditos>9</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>BASES DE DATOS RELACIONALES</nombre>
+        <creditos>9</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>INTERACCION HUMANO COMPUTADORA</nombre>
+        <creditos>9</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>NETWORKING</nombre>
+        <creditos>9</creditos>
+        <calificacion>8</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PROGRAMACION</nombre>
+        <creditos>9</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>SISTEMAS OPERATIVOS</nombre>
+        <creditos>9</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>ADMINISTRACION DE SERVIDORES</nombre>
+        <creditos>8</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>BASES DE DATOS POST-RELACIONALES</nombre>
+        <creditos>8</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>ETICA Y GESTION NORMATIVA</nombre>
+        <creditos>6</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>EXPERIENCIA DE USUARIO</nombre>
+        <creditos>8</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>FUNDAMENTOS DE TECNOLOGIA WEB</nombre>
+        <creditos>8</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PROCESOS DE DESARROLLO DE SOFTWARE</nombre>
+        <creditos>9</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+    </experiencias>
+  </alumno>
+</alumnos>

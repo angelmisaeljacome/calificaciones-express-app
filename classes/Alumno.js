@@ -1,4 +1,4 @@
-export class Alumno {
+class Alumno {
     #matricula;
     #nombre;
     #experiencias;
@@ -36,3 +36,4 @@ export class Alumno {
         return suma / creditos;
     }
 }
+module.exports = Alumno;

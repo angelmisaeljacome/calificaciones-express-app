@@ -20,8 +20,8 @@
                 <h3>Datos personales del alumno</h3>
                 <div class="grupo-campos" id="campos-alumno">
                     <div class="campo" id="campo-matricula">
-                        <label for="matricula">Matricula:</label>
-                        <input type="text" id="matricula" name="matricula">
+                        <label for="input-matricula">Matricula:</label>
+                        <input type="text" id="input-matricula" name="matricula">
                     </div>
                     <div class="campo" id="campo-nombre-alumno">
                         <label for="nombre-alumno">Nombre:</label>
@@ -32,7 +32,7 @@
                     <button id="boton-guardar-alumno">Guardar</button>
                 </div>
                 <div id="resultado-promedio">
-                    <label for="promedio">Promedio:</label>
+                    <span>Promedio:</span>
                     <span id="promedio">--</span>
                 </div>
             </div>
@@ -44,11 +44,11 @@
                         <input type="text" id="nombre-experiencia" name="nombreExperiencia">
                     </div>
                     <div class="campo" id="campo-creditos">
-                        <label for="creditos">Creditos:</label>
+                        <label for="input-creditos">Creditos:</label>
                         <input type="number" id="input-creditos" name="creditos" min="1" max="10">
                     </div>
                     <div class="campo" id="campo-calificacion">
-                        <label for="calificacion">Calificacion:</label>
+                        <label for="input-calificacion">Calificacion:</label>
                         <input type="number" id="input-calificacion" name="calificacion" min="6" max="10">
                     </div>
                 </div>
@@ -70,16 +70,16 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <!-- <tr>
                             <td>Matematicas</td>
                             <td>6</td>
                             <td>10</td>
-                        </tr>
+                        </tr> -->
                     </tbody>
                 </table>
             </div>
             <div class="contenedor-botones" id="botones-experiencias-cursadas">
-                <button id="boton-calcular-promedio" onclick="calcularPromedio()">Calcular Promedio</button>
+                <button id="boton-calcular-promedio">Calcular Promedio</button>
                 <button class="boton-eliminar" id="boton-eliminar-experiencia">Eliminar</button>
             </div>
         </div>
@@ -96,12 +96,12 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <!-- <tr>
                             <td>S24013376</td>
                         </tr>
                         <tr>
                             <td>S24017383</td>
-                        </tr>
+                        </tr> -->
                     </tbody>
                 </table>
             </div>
