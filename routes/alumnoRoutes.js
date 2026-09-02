@@ -4,7 +4,7 @@ const router = express.Router();
 const alumnoController = require("../controllers/alumnoController");
 
 router.get("/", alumnoController.obtenerMatriculas);
-router.get("/:matricula", alumnoController.obtenerDatosAlumno);
+router.get("/:matricula", alumnoController.obtenerAlumno);
 router.get("/:matricula/promedio", alumnoController.obtenerPromedio);
 router.post("/", alumnoController.guardarAlumno);
 router.put("/:matricula/experiencias", alumnoController.agregarExperiencia);

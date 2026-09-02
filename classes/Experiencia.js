@@ -1,4 +1,4 @@
-export class Experiencia {
+class Experiencia {
     #nombre;
     #creditos;
     #calificacion;
@@ -21,3 +21,4 @@ export class Experiencia {
 
     set calificacion(nCalificacion) { this._calificacion = nCalificacion; }
 }
+module.exports = Experiencia;

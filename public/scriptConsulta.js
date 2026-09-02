@@ -59,7 +59,7 @@ async function pintarMatriculas() {
 }
 
 //Obtiene del servidor los datos del alumno buscado
-async function obtenerDatosAlumno(matricula) {
+async function obtenerAlumno(matricula) {
     
     // Incluimos la matrícula en la URL (Query Parameter)
     const respuesta = await fetch(`/api/alumnos/${encodeURIComponent(matricula)}`, {
@@ -98,7 +98,7 @@ async function verDatosAlumno(matriculaOpcional) {
         alert("Seleccione algún alumno en la tabla");
         return;
     }
-    const alumno = await obtenerDatosAlumno(matricula);
+    const alumno = await obtenerAlumno(matricula);
 
     if(!alumno){
         return;

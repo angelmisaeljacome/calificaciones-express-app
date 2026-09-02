@@ -29,7 +29,7 @@ exports.obtenerMatriculas = async (req, res) => {
 };
 
 // Obtiene los datos de un alumno
-exports.obtenerDatosAlumno = async (req, res) => {
+exports.obtenerAlumno = async (req, res) => {
     try {
         const matricula = req.params.matricula;
 
