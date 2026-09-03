@@ -107,7 +107,7 @@ async function verDatosAlumno(matriculaOpcional) {
     document.getElementById("nombre-alumno").value = alumno.nombre;
     document.getElementById("input-matricula").value = alumno.matricula;
 
-    const listExperiencias = alumno.experiencias?.experiencia || [];
+    const listExperiencias = alumno.experiencias || [];
 
     let cadena = '';
 

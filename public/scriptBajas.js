@@ -38,6 +38,7 @@ async function eliminarAlumno() {
     // Validamos si la respuesta del servidor fue exitosa
     if (respuesta.ok) {
         await pintarMatriculas();
+        limpiarCampos();
         alert(resultado.mensaje);
     } else {
         alert(resultado.mensaje);
@@ -73,4 +74,18 @@ async function eliminarExperiencia() {
     } else {
         alert(resultado.mensaje);
     }
+}
+
+//Limpia los inputs de datos, promedio y la tabla de experiencias
+function limpiarCampos(){
+    //Campos de datos personales
+    document.getElementById("nombre-alumno").value = '';
+    document.getElementById("input-matricula").value = '';
+
+    //Promedio
+    document.getElementById("promedio").textContent = '--';
+
+    //Tabla de experiencias
+    document.querySelector("#tabla-experiencias-cursadas tbody").innerHTML = "";
+
 }

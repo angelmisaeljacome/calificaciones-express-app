@@ -1,47 +1,5 @@
 <alumnos>
   <alumno>
-    <matricula>S24013788</matricula>
-    <nombre>Pedro Marquez saa</nombre>
-    <experiencias>
-      <experiencia>
-        <nombre>DESARROLLO SOFTWARE</nombre>
-        <creditos>6</creditos>
-        <calificacion>10</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>DESARROLLO WEB</nombre>
-        <creditos>9</creditos>
-        <calificacion>7</calificacion>
-      </experiencia>
-    </experiencias>
-  </alumno>
-  <alumno>
-    <matricula>S24013766</matricula>
-    <nombre>Pedro Marqiez</nombre>
-    <experiencias>
-      <experiencia>
-        <nombre>BASES DE DATOS</nombre>
-        <creditos>6</creditos>
-        <calificacion>9</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>BASES DE DATOS ||</nombre>
-        <creditos>6</creditos>
-        <calificacion>10</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>INGLES 1</nombre>
-        <creditos>8</creditos>
-        <calificacion>10</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>INGLES 2</nombre>
-        <creditos>5</creditos>
-        <calificacion>9</calificacion>
-      </experiencia>
-    </experiencias>
-  </alumno>
-  <alumno>
     <matricula>S24013376</matricula>
     <nombre>Angel Misael Jacome Sanchez</nombre>
     <experiencias>
@@ -163,6 +121,43 @@
       <experiencia>
         <nombre>PROCESOS DE DESARROLLO DE SOFTWARE</nombre>
         <creditos>9</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+    </experiencias>
+  </alumno>
+  <alumno>
+    <matricula>S22646488</matricula>
+    <nombre>Esteban Zavaleta Santiago</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>INGLES I</nombre>
+        <creditos>4</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PENSAMIENTO CRITICO</nombre>
+        <creditos>5</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+    </experiencias>
+  </alumno>
+  <alumno>
+    <matricula>S23030303</matricula>
+    <nombre>Pedro Romero Juarez</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>INGLES I</nombre>
+        <creditos>4</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PENSAMIENTO CRITICO</nombre>
+        <creditos>5</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>ESTRUCTURAS DE DATOS</nombre>
+        <creditos>8</creditos>
         <calificacion>10</calificacion>
       </experiencia>
     </experiencias>

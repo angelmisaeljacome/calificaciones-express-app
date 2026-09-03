@@ -35,5 +35,13 @@ class Alumno {
         }
         return suma / creditos;
     }
+
+    toJSON() {
+        return {
+            matricula: this.#matricula,
+            nombre: this.#nombre,
+            experiencias: this.#experiencias
+        };
+    }
 }
 module.exports = Alumno;
