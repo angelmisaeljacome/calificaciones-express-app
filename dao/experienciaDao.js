@@ -1,5 +1,8 @@
-const Experiencia = require("../classes/Experiencia");
+/**
+ * Maneja las funciones hacia la comunicacion a la BD para datos de experiencia
+ */
 
+const Experiencia = require("../classes/Experiencia");
 
 const fs = require("fs");
 const { XMLParser, XMLBuilder } = require("fast-xml-parser");

@@ -14,10 +14,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// Elimina un alumno por completo
+/**
+ * Elimina un alumno por completo
+ * @returns usado para detener la ejecucucion de la funcion
+ */
 async function eliminarAlumno() {
     const filaSeleccionada = document.querySelector("#tabla-alumnos tbody tr.selected");
 
+    // Validacion seleccion en interfaz
     if (!filaSeleccionada) {
         alert("Seleccione algun alumno en la tabla");
         return;
@@ -25,7 +29,8 @@ async function eliminarAlumno() {
 
     const matricula = filaSeleccionada.cells[0].textContent.trim();
 
-    // Incluimos la matrícula en la URL (Query Parameter)
+    // Construccion peticion/respuesta
+    // Inclusion de la matrícula en la URL (Query Parameter)
     const respuesta = await fetch(`/api/alumnos/${encodeURIComponent(matricula)}`, {
         method: "DELETE",
         headers: {
@@ -33,9 +38,10 @@ async function eliminarAlumno() {
         }
     });
 
+    // Construccion resultado
     const resultado = await respuesta.json();
 
-    // Validamos si la respuesta del servidor fue exitosa
+    // Validacion de la respuesta del servidor
     if (respuesta.ok) {
         await pintarMatriculas();
         limpiarCampos();
@@ -45,10 +51,14 @@ async function eliminarAlumno() {
     }
 }
 
-// Elimina una experiencia educativa de un alumno
+/**
+ * Elimina una experiencia educativa de un alumno
+ * @returns usado para detener la ejecucucion de la funcion
+ */
 async function eliminarExperiencia() {
     const filaSeleccionada = document.querySelector("#tabla-experiencias-cursadas tbody tr.selected");
 
+    // Validacion seleccion en interfaz
     if (!filaSeleccionada) {
         alert("Seleccione alguna experiencia en la tabla");
         return;
@@ -57,7 +67,8 @@ async function eliminarExperiencia() {
     const experiencia = filaSeleccionada.cells[0].textContent.trim();
     const matricula = document.getElementById("input-matricula").value.trim();
 
-    // Incluimos la matrícula en la URL (Query Parameter)
+    // Construccion peticion/respuesta
+    // Inclusion de la matrícula en la URL (Query Parameter)
     const respuesta = await fetch(`/api/alumnos/${encodeURIComponent(matricula)}/experiencias/${encodeURIComponent(experiencia)}`, {
         method: "DELETE",
         headers: {
@@ -65,9 +76,10 @@ async function eliminarExperiencia() {
         }
     });
 
+    // Construccion resultado
     const resultado = await respuesta.json();
 
-    // Validamos si la respuesta del servidor fue exitosa
+    // Validacion de la respuesta del servidor
     if (respuesta.ok) {
         await verDatosAlumno(matricula);
         alert(resultado.mensaje);
@@ -76,7 +88,9 @@ async function eliminarExperiencia() {
     }
 }
 
-//Limpia los inputs de datos, promedio y la tabla de experiencias
+/**
+ * Limpia los inputs de datos, promedio y la tabla de experiencias
+ */
 function limpiarCampos(){
     //Campos de datos personales
     document.getElementById("nombre-alumno").value = '';

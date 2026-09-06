@@ -1,6 +1,8 @@
 export { pintarMatriculas, verDatosAlumno };
 
-// Funcion usada para el resalte de la fila seleccionada en alguna tabla
+/**
+ * Funcion usada para el resalte de la fila seleccionada en alguna tabla
+ */
 document.addEventListener('DOMContentLoaded', () => {
     document.body.addEventListener('click', (event) => {
         // Buscar si el clic fue dentro de una celda (td) o fila (tr) de una tabla
@@ -18,7 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Agrega los event a los botones
+/**
+ * Agrega los event a los botones
+ */
 document.addEventListener("DOMContentLoaded", () => {
     const btnVerDatosAlumno = document.getElementById("boton-ver-datos-alumno");
 
@@ -34,31 +38,20 @@ document.addEventListener("DOMContentLoaded", () => {
     
 });
 
-// Funcion ligada a un event inicial
+/**
+ * Funcion ligada a un event inicial
+ * Se asigna su ejecucion al inicio de la pagina, 
+ * para cargar todas las matriculas/alumnos registrados
+ */
 document.addEventListener('DOMContentLoaded' , async() => {
     await pintarMatriculas();
 });
 
-// Funcion usada para pintar las matriculas en la tabla de alumnos registrados
-async function pintarMatriculas() {
-    const matriculas = await obtenerMatriculas() || [];
-
-    if(matriculas.length === 0){
-        alert("BD vacia");
-        return;
-    }
-
-    let cadena = '';
-
-    for (const matricula of matriculas) {
-        cadena += 
-        `<tr>   <td>${matricula}</td>   </tr>`;
-    }
-
-    document.querySelector("#tabla-alumnos tbody").innerHTML = cadena;
-}
-
-//Obtiene del servidor los datos del alumno buscado
+/**
+ * Obtiene los datos del alumno buscado
+ * @param {*} matricula matricula a buscar
+ * @returns el alumno con datos
+ */
 async function obtenerAlumno(matricula) {
     
     // Incluimos la matrícula en la URL (Query Parameter)
@@ -81,48 +74,10 @@ async function obtenerAlumno(matricula) {
     return resultado.data;
 }
 
-// Funcion usada para pintar los datos en los campos de datos personales
-// y en la tabla de experiencias cursadas/registradas
-// Funcion ligada a un button/event
-async function verDatosAlumno(matriculaOpcional) {
-    document.getElementById("promedio").textContent = '--';
-    const filaSeleccionada = document.querySelector("#tabla-alumnos tbody tr.selected");
-
-    let matricula = matriculaOpcional;
-
-    if (!matricula && filaSeleccionada) {
-        matricula = filaSeleccionada.cells[0].innerText.trim();
-    }
-
-    if (!matricula) {
-        alert("Seleccione algún alumno en la tabla");
-        return;
-    }
-    const alumno = await obtenerAlumno(matricula);
-
-    if(!alumno){
-        return;
-    }
-
-    document.getElementById("nombre-alumno").value = alumno.nombre;
-    document.getElementById("input-matricula").value = alumno.matricula;
-
-    const listExperiencias = alumno.experiencias || [];
-
-    let cadena = '';
-
-    for (const experiencia of listExperiencias) {
-        cadena += 
-        `<tr>   <td>${experiencia.nombre}</td>
-                <td>${experiencia.creditos}</td>
-                <td>${experiencia.calificacion}</td> </tr>`;
-        
-    }
-
-    document.querySelector("#tabla-experiencias-cursadas tbody").innerHTML = cadena;
-}
-
-// Se asigna su ejecucion al inicio de la pagina, para cargar todas las matriculas/alumnos registrados
+/**
+ * Obtiene todas las matriculas regitradas
+ * @returns array con las matriculas registradas
+ */
 async function obtenerMatriculas() {
     
     // Incluimos la matrícula en la URL (Query Parameter)
@@ -148,8 +103,10 @@ async function obtenerMatriculas() {
     return matriculas;
 }
 
-// Calcula el promedio del alumno con la matricula en el recuadro matricula del formulario
-// Funcion ligada a un button/event
+/**
+ * Calcula el promedio del alumno con la matricula en el recuadro matricula del formulario
+ * @returns usado para detener la ejecucucion de la funcion
+ */
 async function calcularPromedio() {
     const matricula = document.getElementById("input-matricula").value.trim();
 
@@ -170,4 +127,71 @@ async function calcularPromedio() {
     }
 
     document.getElementById("promedio").textContent = resultado.data;
+}
+
+/**
+ * Funcion usada para pintar las matriculas en la tabla de alumnos registrados
+ * @returns usado para detener la ejecucucion de la funcion
+ */
+async function pintarMatriculas() {
+    //Obtencion datos
+    const matriculas = await obtenerMatriculas() || [];
+
+    if(matriculas.length === 0){
+        alert("BD vacia");
+        return;
+    }
+
+    let cadena = '';
+
+    for (const matricula of matriculas) {
+        cadena += 
+        `<tr>   <td>${matricula}</td>   </tr>`;
+    }
+
+    document.querySelector("#tabla-alumnos tbody").innerHTML = cadena;
+}
+
+/**
+ * Escribe los datos de los alumnos en los campos correspondientes
+ * 
+ * @param {*} matriculaOpcional  Puede provenir desde la interfaz(tabla) 
+ * o desde la actualizacion cuando hay una baja o alta de experiencias
+ */
+async function verDatosAlumno(matriculaOpcional) {
+    document.getElementById("promedio").textContent = '--';
+    const filaSeleccionada = document.querySelector("#tabla-alumnos tbody tr.selected");
+
+    let matricula = matriculaOpcional;
+
+    if (!matricula && filaSeleccionada) {
+        matricula = filaSeleccionada.cells[0].innerText.trim();
+    }
+
+    if (!matricula) {
+        alert("Seleccione algún alumno en la tabla");
+        return;
+    }
+    const alumno = await obtenerAlumno(matricula);
+
+    // if(!alumno){
+    //     return;
+    // }
+
+    document.getElementById("nombre-alumno").value = alumno.nombre;
+    document.getElementById("input-matricula").value = alumno.matricula;
+
+    const listExperiencias = alumno.experiencias || [];
+
+    let cadena = '';
+
+    for (const experiencia of listExperiencias) {
+        cadena += 
+        `<tr>   <td>${experiencia.nombre}</td>
+                <td>${experiencia.creditos}</td>
+                <td>${experiencia.calificacion}</td> </tr>`;
+        
+    }
+
+    document.querySelector("#tabla-experiencias-cursadas tbody").innerHTML = cadena;
 }

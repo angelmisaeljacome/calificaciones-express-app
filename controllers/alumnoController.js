@@ -1,11 +1,17 @@
+/**
+ * Funciones que resuelven peticiones al servidor
+ * respecto a los alumnos y sus datos
+ */
+
 const Alumno = require("../classes/Alumno");
 const alumnoDao = require("../dao/alumnoDao");
 
-//Obtiene todos los alumnos
+//Obtiene todos los alumnos(matriculas solamente)
 exports.obtenerMatriculas = async (req, res) => {
     try {
         const matriculas = await alumnoDao.obtenerMatriculas();
 
+        // Verifica existencia de matriculas
         if (!matriculas) {
             return res.status(404).json({
                 ok: false,
@@ -13,12 +19,14 @@ exports.obtenerMatriculas = async (req, res) => {
             });
         }
 
+        // Devuelve el listado de matriculas almacenadas
         return res.status(200).json({
             ok: true,
             mensaje: "Datos encontrados",
             data: matriculas
         });
 
+        // Resuelve ante cualquier error
     } catch (error) {
         return res.status(500).json({
             ok: false,
@@ -43,6 +51,7 @@ exports.obtenerAlumno = async (req, res) => {
 
         const alumno = await alumnoDao.obtenerAlumno(matricula);
 
+        // Validacion de alumno existente en almacenamiento
         if (!alumno) {
             return res.status(404).json({
                 ok: false,
@@ -50,12 +59,14 @@ exports.obtenerAlumno = async (req, res) => {
             });
         }
 
+        // Devuelve los datos del alumno
         return res.status(200).json({
             ok: true,
             mensaje: "Datos encontrados",
             data: alumno
         });
 
+        // Resuelve ante cualquier error
     } catch (error) {
         return res.status(500).json({
             ok: false,
@@ -68,6 +79,8 @@ exports.obtenerAlumno = async (req, res) => {
 exports.obtenerPromedio = async (req, res) => {
     try {
         const matricula = req.params.matricula;
+
+        // Validacion matricula requerida
         if (!matricula) {
             return res.status(400).json({
                 ok: false,
@@ -75,7 +88,7 @@ exports.obtenerPromedio = async (req, res) => {
             });
         }
 
-        // busca si hay un alumno con esa matricula
+        // Validacion de existencia de alumno existente
         const alumno = await alumnoDao.obtenerAlumno(matricula);
 
         // en caso de no haber alumno 
@@ -86,7 +99,7 @@ exports.obtenerPromedio = async (req, res) => {
             });
         }
 
-        // en caso de que el alumno no tenga experiencias
+        // Validacion de alumno tenga experiencias
         if (!alumno.experiencias) {
             return res.status(404).json({
                 ok: false,
@@ -94,24 +107,24 @@ exports.obtenerPromedio = async (req, res) => {
             });
         }
 
-        // construye un alumno con los datos
+        // Construye un alumno con los datos
         const alumnoConstruido = new Alumno(
             alumno.matricula,
             alumno.nombre,
-            alumno.experiencias || []
+            alumno.experiencias || [] // En caso de undefined devuelve un arreglo vacio(consistencia de datos)
         );
 
-        // obtiene el promedio del alumno construido
-        const promedio  = Number(alumnoConstruido.promedio).toFixed(1);
+        // Obtencion del promedio del alumno construido
+        const promedio = Number(alumnoConstruido.promedio).toFixed(2);
 
-        // regresa el promedio
+        // Devuelve el promedio
         return res.status(200).json({
             ok: true,
             mensaje: "Datos encontrados",
             data: promedio
         });
 
-        // en caso de error
+        // Resolucion en caso de error
     } catch (error) {
         return res.status(500).json({
             ok: false,
@@ -123,7 +136,7 @@ exports.obtenerPromedio = async (req, res) => {
 // Guarda los datos de un alumno
 exports.guardarAlumno = async (req, res) => {
     try {
-        const { matricula, nombre } = req.body;
+        const { matricula, nombre } = req.body; // Contruccion variables con parametros de body
 
         // Validación de matricula y nombre requeridos/obligatorios
         if (!matricula || !nombre) {
@@ -133,10 +146,10 @@ exports.guardarAlumno = async (req, res) => {
             });
         }
 
-        // Validacion formato correcto de matricula
         // Formato: S + 8 dígitos
         const formatoMatricula = /^S\d{8}$/;
 
+        // Validacion formato correcto de matricula
         if (!formatoMatricula.test(matricula.trim())) {
             return res.status(400).json({
                 ok: false,
@@ -144,12 +157,13 @@ exports.guardarAlumno = async (req, res) => {
             });
         }
 
-        // Validacion existente se sobreescribe los datos secundarios(todos excepto matricula)
         const alumnoExistente = await alumnoDao.obtenerAlumno(matricula);
 
+        // Validacion existente se sobreescribe los datos secundarios(todos excepto matricula)
         if (alumnoExistente) {
             const alumnoActualizado = await alumnoDao.actualizarDatos(req.body);
 
+            // Validacion actualizacion exitosa
             if (alumnoActualizado.ok) {
                 return res.status(201).json({
                     ok: true,
@@ -158,20 +172,23 @@ exports.guardarAlumno = async (req, res) => {
             }
         }
 
-        // Crea el alumno
+        // Creacion de nuevo alumno
         const alumnoCreado = await alumnoDao.agregarAlumno(req.body);
 
+        // Validacion creacion de alumno
         if (alumnoCreado.ok) {
             return res.status(201).json({
                 ok: true,
                 mensaje: "Alumno agregado correctamente"
             });
-        } else {
+        } else { //Devolucion de creacion fallida
             return res.status(201).json({
                 ok: true,
                 mensaje: "Alumno no se pudo agregar"
-            });}
+            });
+        }
 
+        // Resolucion en caso de error
     } catch (error) {
         return res.status(500).json({
             ok: false,
@@ -185,7 +202,7 @@ exports.eliminarAlumno = async (req, res) => {
     try {
         const matricula = req.params.matricula;
 
-        // Validación de datos requeridos/obligatorios
+        // Validación de matricula requerida/obligatoria
         if (!matricula) {
             return res.status(400).json({
                 ok: false,
@@ -193,9 +210,9 @@ exports.eliminarAlumno = async (req, res) => {
             });
         }
 
-        // Validacion alumno existente
         const alumnoExistente = await alumnoDao.obtenerAlumno(matricula);
 
+        // Validacion alumno existente
         if (!alumnoExistente) {
             // El código HTTP 404 indica elemento no encontrado
             return res.status(404).json({
@@ -204,15 +221,23 @@ exports.eliminarAlumno = async (req, res) => {
             });
         }
 
-        // Elimina el alumno
+        // Eliminacion de alumno
         const alumnoEliminado = await alumnoDao.eliminarAlumno(matricula);
 
+        // Validacion de eliminacion
         if (alumnoEliminado.ok) {
             return res.status(200).json({
                 ok: true,
                 mensaje: "Alumno eliminado correctamente"
             });
+        } else { //Devolucion de eliminacion fallida
+            return res.status(201).json({
+                ok: true,
+                mensaje: "Alumno no se pudo eliminar"
+            });
         }
+
+        // Resolucion en caso de error
     } catch (error) {
         return res.status(500).json({
             ok: false,

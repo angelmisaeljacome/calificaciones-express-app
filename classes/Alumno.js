@@ -15,16 +15,13 @@ class Alumno {
 
     get experiencias() { return this.#experiencias; }
 
-    agregarExperiencia(experiencia) {
-        this.#experiencias.push(experiencia);
-    }
-
     set matricula(nMatricula) { this.#matricula = nMatricula; }
 
     set nombre(nNombre) { this.#nombre = nNombre; }
 
     set experiencias(nExperiencias) { this.#experiencias = nExperiencias; }
 
+    // Calcula el promedio segun las experiencias del alumno
     get promedio() {
         let creditos = 0;
         let suma = 0;
@@ -36,6 +33,7 @@ class Alumno {
         return suma / creditos;
     }
 
+    // funcion sobreescrita que convierte de objeto clase a Json
     toJSON() {
         return {
             matricula: this.#matricula,

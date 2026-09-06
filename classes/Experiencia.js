@@ -21,6 +21,7 @@ class Experiencia {
 
     set calificacion(nCalificacion) { this.#calificacion = nCalificacion; }
 
+    // funcion sobreescrita que convierte de objeto clase a Json
     toJSON() {
         return {
             nombre: this.#nombre,
