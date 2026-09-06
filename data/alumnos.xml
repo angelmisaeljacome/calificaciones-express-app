@@ -126,47 +126,6 @@
     </experiencias>
   </alumno>
   <alumno>
-    <matricula>S24013377</matricula>
-    <nombre>Maria Fernanda Lopez Hernandez</nombre>
-    <experiencias>
-      <experiencia>
-        <nombre>LENGUA I</nombre>
-        <creditos>4</creditos>
-        <calificacion>9</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>LENGUA II</nombre>
-        <creditos>4</creditos>
-        <calificacion>8</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>LITERACIDAD DIGITAL</nombre>
-        <creditos>4</creditos>
-        <calificacion>10</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>FUNDAMENTOS DE TECNOLOGIAS DE INFORMACION</nombre>
-        <creditos>6</creditos>
-        <calificacion>9</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>INTRODUCCION AL PENSAMIENTO COMPUTACIONAL</nombre>
-        <creditos>9</creditos>
-        <calificacion>8</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>MATEMATICAS DISCRETAS</nombre>
-        <creditos>8</creditos>
-        <calificacion>9</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>ALGORITMOS Y PROGRAMACION</nombre>
-        <creditos>9</creditos>
-        <calificacion>10</calificacion>
-      </experiencia>
-    </experiencias>
-  </alumno>
-  <alumno>
     <matricula>S24013378</matricula>
     <nombre>Carlos Eduardo Martinez Ruiz</nombre>
     <experiencias>
@@ -529,5 +488,46 @@
   <alumno>
     <matricula>S24013300</matricula>
     <nombre>Angel Misael Jacome Sanchez</nombre>
+  </alumno>
+  <alumno>
+    <matricula>S24013377</matricula>
+    <nombre>Maria Fernanda Lopez Hernandez</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>LENGUA I</nombre>
+        <creditos>4</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>LENGUA II</nombre>
+        <creditos>4</creditos>
+        <calificacion>8</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>LITERACIDAD DIGITAL</nombre>
+        <creditos>4</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>FUNDAMENTOS DE TECNOLOGIAS DE INFORMACION</nombre>
+        <creditos>6</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>INTRODUCCION AL PENSAMIENTO COMPUTACIONAL</nombre>
+        <creditos>9</creditos>
+        <calificacion>8</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>MATEMATICAS DISCRETAS</nombre>
+        <creditos>8</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>ALGORITMOS Y PROGRAMACION</nombre>
+        <creditos>9</creditos>
+        <calificacion>10</calificacion>
+      </experiencia>
+    </experiencias>
   </alumno>
 </alumnos>

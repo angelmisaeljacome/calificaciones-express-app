@@ -100,13 +100,13 @@ exports.obtenerPromedio = async (req, res) => {
         }
 
         // Validacion de alumno tenga experiencias
-        if (!alumno.experiencias) {
+        if (!alumno.experiencias || alumno.experiencias.length === 0) {            
             return res.status(404).json({
                 ok: false,
                 mensaje: `No hay experiencias para calcular promedio`
             });
         }
-
+        
         // Construye un alumno con los datos
         const alumnoConstruido = new Alumno(
             alumno.matricula,

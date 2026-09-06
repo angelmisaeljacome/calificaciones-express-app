@@ -124,6 +124,8 @@ async function calcularPromedio() {
     if (!respuesta.ok) {
         alert(resultado.mensaje);
         return;
+    } else {
+        alert(resultado.mensaje);
     }
 
     document.getElementById("promedio").textContent = resultado.data;
