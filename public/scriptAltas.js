@@ -1,7 +1,19 @@
+/**
+ * Importa funciones para mostrar las matrículas y los datos de un alumno.
+ *
+ * @module scriptAltas
+ */
+
 import { pintarMatriculas, verDatosAlumno } from './scriptConsulta.js';
 
 /**
- * Agrega los event a los botones
+ * Agrega los eventos a los botones de la interfaz.
+ *
+ * Se registra el evento click para guardar alumnos y agregar
+ * experiencias educativas.
+ *
+ * @function
+ * @returns {void} No devuelve ningún valor.
  */
 document.addEventListener("DOMContentLoaded", () => {
     const btnGuardarAlumno = document.getElementById("boton-guardar-alumno");
@@ -17,7 +29,14 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Agrega los event a los inputs
+ * Agrega los eventos a los inputs de créditos y calificación.
+ *
+ * Controla las teclas permitidas, limita los valores a los rangos
+ * establecidos y asigna valores predeterminados cuando los campos
+ * quedan vacíos.
+ *
+ * @function
+ * @returns {void} No devuelve ningún valor.
  */
 document.addEventListener("DOMContentLoaded", () => {
     const inputCreditos = document.getElementById("input-creditos");
@@ -35,10 +54,17 @@ document.addEventListener("DOMContentLoaded", () => {
         // Controlar rangos al escribir
         inputCreditos.addEventListener('input', (e) => {
             const val = e.target.value;
+
             if (val !== '') {
                 const num = Number(val);
-                if (num < 1) e.target.value = 1;
-                if (num > 10) e.target.value = 10;
+
+                if (num < 1) {
+                    e.target.value = 1;
+                }
+
+                if (num > 10) {
+                    e.target.value = 10;
+                }
             }
         });
 
@@ -48,7 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 e.target.value = 1;
             }
         });
-
     }
 
     if (inputCalificacion) {
@@ -63,10 +88,17 @@ document.addEventListener("DOMContentLoaded", () => {
         // Controlar rangos al escribir
         inputCalificacion.addEventListener('input', (e) => {
             const val = e.target.value;
+
             if (val !== '') {
                 const num = Number(val);
-                if (num < 6) e.target.value = 6;
-                if (num > 10) e.target.value = 10;
+
+                if (num < 6) {
+                    e.target.value = 6;
+                }
+
+                if (num > 10) {
+                    e.target.value = 10;
+                }
             }
         });
 
@@ -76,12 +108,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 e.target.value = 6;
             }
         });
-
     }
 });
 
 /**
- * Función para agregar un alumno con sus datos personales
+ * Función para agregar un alumno con sus datos personales.
+ *
+ * Valida los datos personales del alumno y posteriormente
+ * realiza una petición HTTP al servidor para guardarlos.
+ *
+ * @async
+ * @function guardarAlumno
+ * @returns {Promise<void>} No devuelve ningún valor.
  */
 async function guardarAlumno() {
 
@@ -118,8 +156,14 @@ async function guardarAlumno() {
 }
 
 /**
- * Función para agregar una experiencias educativa al alumno
- * @returns usado para detener la ejecucucion de la funcion
+ * Función para agregar una experiencia educativa al alumno.
+ *
+ * Valida los datos de la experiencia y posteriormente realiza
+ * una petición HTTP al servidor para agregarla.
+ *
+ * @async
+ * @function agregarExperiencia
+ * @returns {Promise<void>} No devuelve ningún valor.
  */
 async function agregarExperiencia() {
 
@@ -133,34 +177,45 @@ async function agregarExperiencia() {
     const creditos = Number(document.getElementById("input-creditos").value);
     const calificacion = Number(document.getElementById("input-calificacion").value);
 
-    // construccion peticion/respuesta
-    const respuesta = await fetch(`/api/alumnos/${encodeURIComponent(matricula)}/experiencias`, {
-        method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            nombreExp: nombre,
-            creditos: creditos,
-            calificacion: calificacion
-        })
-    });
+    // Construccion peticion/respuesta
+    const respuesta = await fetch(
+        `/api/alumnos/${encodeURIComponent(matricula)}/experiencias`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nombreExp: nombre,
+                creditos: creditos,
+                calificacion: calificacion
+            })
+        }
+    );
 
     // Construccion resultado segun respuesta
     const resultado = await respuesta.json();
 
-    // validacion respuesta
+    // Validacion respuesta
     if (respuesta.ok) {
         alert(resultado.mensaje);
-        await verDatosAlumno(document.getElementById("input-matricula").value);
+
+        await verDatosAlumno(
+            document.getElementById("input-matricula").value
+        );
     } else {
         alert(resultado.mensaje);
     }
 }
 
 /**
- * Validar datos personales
- * @returns true en caso de aprobar la validacion, false en caso contrario
+ * Valida los datos personales del alumno.
+ *
+ * Comprueba que la matrícula y el nombre no estén vacíos
+ * y que la matrícula tenga el formato establecido.
+ *
+ * @function validarDatosPersonales
+ * @returns {boolean} true si los datos son válidos; false en caso contrario.
  */
 function validarDatosPersonales() {
     const matricula = document.getElementById("input-matricula").value;
@@ -169,13 +224,13 @@ function validarDatosPersonales() {
     // Formato: S + 8 dígitos
     const formatoMatricula = /^S\d{8}$/;
 
-    // Validacion extendion matricula
+    // Validacion extension matricula
     if (matricula.trim().length === 0 || nombre.trim().length === 0) {
         alert("Complete los campos de datos personales");
         return false;
     }
 
-    //Validacion formato matricula
+    // Validacion formato matricula
     if (!formatoMatricula.test(matricula.trim())) {
         alert("La matrícula debe tener el formato S12345678");
         return false;
@@ -185,17 +240,27 @@ function validarDatosPersonales() {
 }
 
 /**
- * Validar datos de la experiencia
- * @returns true en caso de aprobar la validacion, false en caso contrario
+ * Valida los datos de una experiencia educativa.
+ *
+ * Comprueba que el nombre, los créditos y la calificación
+ * hayan sido proporcionados.
+ *
+ * @function validarDatosExperiencia
+ * @returns {boolean} true si los datos son válidos; false en caso contrario.
  */
 function validarDatosExperiencia() {
     const nombre = document.getElementById("nombre-experiencia").value.trim();
-    const creditos = Number(document.getElementById("input-creditos").value);
-    const calificacion = Number(document.getElementById("input-calificacion").value);
+    const creditos = Number(
+        document.getElementById("input-creditos").value
+    );
+    const calificacion = Number(
+        document.getElementById("input-calificacion").value
+    );
 
     if (nombre.length === 0 || creditos === "" || calificacion === "") {
         alert("Complete los campos de datos de la Experiencia");
         return false;
     }
+
     return true;
 }

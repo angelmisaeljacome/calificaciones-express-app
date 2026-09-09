@@ -1,40 +1,42 @@
-// Importa el framework Express para crear y configurar el servidor
-const express = require("express");
+/**
+ * @file Servidor principal Express para la API de gestión de alumnos.
+ * @description Configura los middlewares, sirve archivos estáticos e integra las rutas de la API.
+ * @module app
+ * @requires express
+ * @requires ./routes/alumnoRoutes
+ */
 
-// Importa las rutas relacionadas con los alumnos
+const express = require("express");
 const alumnoRoutes = require("./routes/alumnoRoutes");
 
-// Crea una instancia de la aplicación de Express
 const app = express();
 
-
-// Middleware que permite al servidor recibir y procesar datos
-// enviados en formato JSON dentro de las peticiones HTTP
+/**
+ * Middleware para procesar cuerpos de solicitud en formato JSON.
+ */
 app.use(express.json());
 
-// Middleware que permite servir archivos estáticos
-// (HTML, CSS, JavaScript, imágenes, etc.) desde la carpeta "public"
+/**
+ * Middleware para servir archivos estáticos (frontend UI, assets, etc.).
+ */
 app.use(express.static("public"));
 
-
-// Todas las rutas definidas en alumnoRoutes estarán disponibles
-// a partir de la dirección:
-// http://localhost:3000/api/alumnos
-//
-// Por ejemplo:
-// GET    /api/alumnos
-// GET    /api/alumnos/:matricula
-// POST   /api/alumnos
-// PUT    /api/alumnos/:matricula/experiencias
-// DELETE /api/alumnos/:matricula
+/**
+ * Montaje del enrutador de alumnos en la ruta base de la API.
+ * @name /api/alumnos
+ * @see module:routes/alumnoRoutes
+ */
 app.use("/api/alumnos", alumnoRoutes);
 
+/**
+ * Puerto de escucha predeterminado del servidor.
+ * @type {number}
+ */
+const PORT = 3000;
 
-// Inicia el servidor y lo pone a escuchar peticiones
-// en el puerto 3000
-app.listen(3000, () => {
-
-    // Mensaje que se muestra en la consola cuando
-    // el servidor se inicia correctamente
-    console.log("Servidor en http://localhost:3000");
+/**
+ * Inicia el servidor HTTP.
+ */
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });

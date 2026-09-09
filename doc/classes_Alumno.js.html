@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: classes/Alumno.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: classes/Alumno.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Representa una experiencia educativa.
+ *
+ * @typedef {Object} Experiencia
+ * @property {string} nombre - Nombre de la experiencia educativa.
+ * @property {number} creditos - Cantidad de créditos de la experiencia.
+ * @property {number} calificacion - Calificación obtenida en la experiencia.
+ */
+
+/**
+ * Clase que representa a un alumno.
+ *
+ * Contiene la información básica del alumno, sus experiencias
+ * educativas y permite calcular su promedio ponderado.
+ *
+ * @class Alumno
+ */
+class Alumno {
+
+    /**
+     * Matrícula del alumno.
+     *
+     * @type {string}
+     */
+    #matricula;
+
+    /**
+     * Nombre completo del alumno.
+     *
+     * @type {string}
+     */
+    #nombre;
+
+    /**
+     * Lista de experiencias educativas del alumno.
+     *
+     * @type {Array&lt;Experiencia>}
+     */
+    #experiencias;
+
+    /**
+     * Crea una instancia de la clase Alumno.
+     *
+     * @param {string} [matricula=""] - Matrícula del alumno.
+     * @param {string} [nombre=""] - Nombre completo del alumno.
+     * @param {Array&lt;Experiencia>} [experiencias=[]] - Lista de experiencias educativas.
+     */
+    constructor(matricula = "", nombre = "", experiencias = []) {
+        this.#matricula = matricula;
+        this.#nombre = nombre;
+        this.#experiencias = experiencias;
+    }
+
+    /**
+     * Obtiene la matrícula del alumno.
+     *
+     * @returns {string} Matrícula del alumno.
+     */
+    get matricula() {
+        return this.#matricula;
+    }
+
+    /**
+     * Obtiene el nombre completo del alumno.
+     *
+     * @returns {string} Nombre completo del alumno.
+     */
+    get nombre() {
+        return this.#nombre;
+    }
+
+    /**
+     * Obtiene las experiencias educativas del alumno.
+     *
+     * @returns {Array&lt;Experiencia>} Lista de experiencias educativas.
+     */
+    get experiencias() {
+        return this.#experiencias;
+    }
+
+    /**
+     * Modifica la matrícula del alumno.
+     *
+     * @param {string} nMatricula - Nueva matrícula del alumno.
+     * @returns {void}
+     */
+    set matricula(nMatricula) {
+        this.#matricula = nMatricula;
+    }
+
+    /**
+     * Modifica el nombre del alumno.
+     *
+     * @param {string} nNombre - Nuevo nombre completo del alumno.
+     * @returns {void}
+     */
+    set nombre(nNombre) {
+        this.#nombre = nNombre;
+    }
+
+    /**
+     * Modifica las experiencias educativas del alumno.
+     *
+     * @param {Array&lt;Experiencia>} nExperiencias - Nueva lista de experiencias educativas.
+     * @returns {void}
+     */
+    set experiencias(nExperiencias) {
+        this.#experiencias = nExperiencias;
+    }
+
+    /**
+     * Calcula el promedio ponderado del alumno.
+     *
+     * Para obtener el promedio se multiplica la calificación de cada
+     * experiencia por sus créditos. Después se suman los resultados
+     * y se dividen entre el total de créditos.
+     *
+     * @returns {number} Promedio ponderado del alumno.
+     */
+    get promedio() {
+        let creditos = 0;
+        let suma = 0;
+
+        for (let experiencia of this.#experiencias) {
+            suma += experiencia.calificacion * experiencia.creditos;
+            creditos += experiencia.creditos;
+        }
+
+        return suma / creditos;
+    }
+
+    /**
+     * Convierte la instancia de Alumno en un objeto.
+     *
+     * Este método es utilizado automáticamente por JSON.stringify()
+     * cuando se convierte una instancia de Alumno a JSON.
+     *
+     * @returns {Object} Objeto con los datos del alumno.
+     */
+    toJSON() {
+        return {
+            matricula: this.#matricula,
+            nombre: this.#nombre,
+            experiencias: this.#experiencias
+        };
+    }
+}
+
+module.exports = Alumno;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-alumnoController.html">alumnoController</a></li><li><a href="module-alumnoDao.html">alumnoDao</a></li><li><a href="module-app.html">app</a></li><li><a href="module-experienciaController.html">experienciaController</a></li><li><a href="module-experienciaDao.html">experienciaDao</a></li><li><a href="module-routes_alumnos.html">routes/alumnos</a></li><li><a href="module-scriptAltas.html">scriptAltas</a></li><li><a href="module-scriptBajas.html">scriptBajas</a></li><li><a href="module-scriptConsulta.html">scriptConsulta</a></li></ul><h3>Classes</h3><ul><li><a href="Alumno.html">Alumno</a></li><li><a href="global.html#Experiencia">Experiencia</a></li></ul><h3><a href="global.html">Global</a></h3>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Tue Sep 08 2026 21:40:27 GMT-0600 (hora estándar central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

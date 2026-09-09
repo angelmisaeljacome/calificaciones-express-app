@@ -1,0 +1,17 @@
+{
+    "source": {
+        "include": [
+            "classes",
+            "controllers",
+            "dao",
+            "public",
+            "routes",
+            "app.js"
+        ],
+        "includePattern": ".+\\.js$"
+    },
+    "opts": {
+        "destination": "./doc",
+        "recurse": true
+    }
+}

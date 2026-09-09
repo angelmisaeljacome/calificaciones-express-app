@@ -1,31 +1,44 @@
 /**
- * Funciones que resuelven peticiones al servidor
- * respecto a las experiencias y sus datos
+ * Funciones que resuelven peticiones HTTP al servidor
+ * relacionadas con las experiencias educativas y sus datos.
+ *
+ * @module experienciaController
  */
 
 const alumnoDao = require("../dao/alumnoDao");
 const experienciaDao = require("../dao/experienciaDao");
 
-// Agrega una experiencia
+/**
+ * Agrega una experiencia educativa a un alumno.
+ *
+ * Valida los datos recibidos, verifica que el alumno exista y comprueba
+ * que no exista otra experiencia con el mismo nombre antes de agregarla.
+ *
+ * @async
+ * @function agregarExperiencia
+ * @param {Object} req - Objeto de petición HTTP.
+ * @param {Object} res - Objeto de respuesta HTTP.
+ * @returns {Promise<void>} Respuesta HTTP indicando si la experiencia fue agregada.
+ */
 exports.agregarExperiencia = async (req, res) => {
     try {
-        // Variables segun parametros body
+        // Variables según parámetros del body y de la URL
         const matricula = req.params.matricula;
         const { nombreExp, creditos, calificacion } = req.body;
 
-        // Validación de datos requeridos/obligatorios(matricula, nombre_Experiencia, creditos, calificacion)
-        if (!matricula, !nombreExp || !creditos || !calificacion) {
+        // Validación de datos requeridos/obligatorios
+        if (!matricula || !nombreExp || !creditos || !calificacion) {
             return res.status(400).json({
                 ok: false,
                 mensaje: "Todos los datos son obligatorios"
             });
         }
 
-        //Conversion a numero
+        // Conversión de los valores a números
         const numCreditos = Number(creditos);
         const numCalificacion = Number(calificacion);
 
-        // Validacion datos logicos al contexto (es numero, creditos 1>10 calificacion 6>10)
+        // Validación de los créditos
         if (isNaN(numCreditos) || numCreditos < 1 || numCreditos > 10) {
             return res.status(400).json({
                 ok: false,
@@ -33,54 +46,60 @@ exports.agregarExperiencia = async (req, res) => {
             });
         }
 
-        if (isNaN(numCalificacion) || numCalificacion < 6 || numCalificacion > 10) {
+        // Validación de la calificación
+        if (isNaN(numCalificacion) ||
+            numCalificacion < 6 ||
+            numCalificacion > 10) {
             return res.status(400).json({
                 ok: false,
                 mensaje: "La calificacion debe ser entre 6 y 10"
             });
         }
 
+        // Busca que el alumno exista
         const alumnoExistente = await alumnoDao.obtenerAlumno(matricula);
 
-        // Validacion alumno existente
+        // Validación de alumno existente
         if (!alumnoExistente) {
-            // El código HTTP 404 indica elemento no encontrado
             return res.status(404).json({
                 ok: false,
-                mensaje: `La matricula no se encuentra registrada`
+                mensaje: "La matricula no se encuentra registrada"
             });
         }
 
-        // Validacion existente se sobreescribe los datos secundarios(todos excepto matricula)
-        const experienciaExistente = await experienciaDao.obtenerExperiencia(matricula, nombreExp);
+        // Busca si ya existe una experiencia con el mismo nombre
+        const experienciaExistente =
+            await experienciaDao.obtenerExperiencia(matricula, nombreExp);
 
-        // Validacion experiencia con nombre identico existente
+        // Validación de experiencia duplicada
         if (experienciaExistente) {
-            // El código HTTP 409 indica un Conflicto (duplicado)
+            // El código HTTP 409 indica un conflicto
             return res.status(409).json({
                 ok: false,
-                mensaje: `El nombre de la experiencia ya se encuentra registrado`
+                mensaje: "El nombre de la experiencia ya se encuentra registrado"
             });
         }
 
         // Agrega la experiencia
-        const experienciaCreada = experienciaDao.agregarExperiencia(matricula, req.body);
+        const experienciaCreada =
+            await experienciaDao.agregarExperiencia(matricula, req.body);
 
-        // Validacion experiencia agregada
+        // Validación de experiencia agregada correctamente
         if (experienciaCreada.ok) {
             return res.status(201).json({
                 ok: true,
                 mensaje: "Experiencia agregada correctamente"
             });
-        } else { //Devolucion de creacion fallida
+        } else {
+            // Devolución de creación fallida
             return res.status(201).json({
                 ok: true,
                 mensaje: "Experiencia no se pudo agregar"
             });
         }
 
-        // Resolucion en caso de error
     } catch (error) {
+        // Resolución en caso de error
         return res.status(500).json({
             ok: false,
             mensaje: "Error en el servidor al agregar la experiencia"
@@ -88,11 +107,25 @@ exports.agregarExperiencia = async (req, res) => {
     }
 };
 
-// Elimina una experiencia correspondiente a un alumno
+/**
+ * Elimina una experiencia educativa correspondiente a un alumno.
+ *
+ * Verifica que el alumno y la experiencia existan antes de solicitar
+ * su eliminación al DAO.
+ *
+ * @async
+ * @function eliminarExperiencia
+ * @param {Object} req - Objeto de petición HTTP.
+ * @param {Object} res - Objeto de respuesta HTTP.
+ * @returns {Promise<void>} Respuesta HTTP indicando si la experiencia fue eliminada.
+ */
 exports.eliminarExperiencia = async (req, res) => {
     try {
-        // Construccion variables segun parametros de peticion
-        const { matricula, experiencia: nombreExp } = req.params;
+        // Construcción de variables según parámetros de la petición
+        const {
+            matricula,
+            experiencia: nombreExp
+        } = req.params;
 
         // Validación de datos requeridos/obligatorios
         if (!matricula || !nombreExp) {
@@ -102,46 +135,56 @@ exports.eliminarExperiencia = async (req, res) => {
             });
         }
 
-        const alumnoExistente = await alumnoDao.obtenerAlumno(matricula);
+        // Busca que el alumno exista
+        const alumnoExistente =
+            await alumnoDao.obtenerAlumno(matricula);
 
-        // Validacion alumno existente
+        // Validación de alumno existente
         if (!alumnoExistente) {
-            // El código HTTP 404 indica elemento no encontrado
             return res.status(404).json({
                 ok: false,
-                mensaje: `La matricula no se encuentra registrada`
+                mensaje: "La matricula no se encuentra registrada"
             });
         }
 
-        const experienciaExistente = await experienciaDao.obtenerExperiencia(matricula, nombreExp);
+        // Busca que la experiencia exista
+        const experienciaExistente =
+            await experienciaDao.obtenerExperiencia(
+                matricula,
+                nombreExp
+            );
 
-        // Validacion experiencia existente
+        // Validación de experiencia existente
         if (!experienciaExistente) {
-            // El código HTTP 404 indica elemento no encontrado
             return res.status(404).json({
                 ok: false,
-                mensaje: `El nombre de la experiencia no se encuentra registrado`
+                mensaje: "El nombre de la experiencia no se encuentra registrado"
             });
         }
 
         // Elimina la experiencia
-        const experienciaEliminada = await experienciaDao.eliminarExperiencia(matricula, nombreExp);
+        const experienciaEliminada =
+            await experienciaDao.eliminarExperiencia(
+                matricula,
+                nombreExp
+            );
 
-        // Validacion de eliminacion correcta
+        // Validación de eliminación correcta
         if (experienciaEliminada.ok) {
             return res.status(200).json({
                 ok: true,
                 mensaje: "Experiencia eliminada correctamente"
             });
-        } else { //Devolucion de eliminacion fallida
+        } else {
+            // Devolución de eliminación fallida
             return res.status(201).json({
                 ok: true,
-                mensaje: "Experienca no se pudo eliminar"
+                mensaje: "Experiencia no se pudo eliminar"
             });
         }
 
-        // Resolucion en caso de error
     } catch (error) {
+        // Resolución en caso de error
         return res.status(500).json({
             ok: false,
             mensaje: "Error en el servidor al eliminar la experiencia"

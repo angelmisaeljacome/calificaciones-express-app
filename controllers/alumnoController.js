@@ -1,12 +1,22 @@
 /**
- * Funciones que resuelven peticiones al servidor
- * respecto a los alumnos y sus datos
+ * Funciones que resuelven peticiones HTTP al servidor
+ * relacionadas con los alumnos y sus datos.
+ *
+ * @module alumnoController
  */
 
 const Alumno = require("../classes/Alumno");
 const alumnoDao = require("../dao/alumnoDao");
 
-//Obtiene todos los alumnos(matriculas solamente)
+/**
+ * Obtiene las matrículas de todos los alumnos registrados.
+ *
+ * @async
+ * @function obtenerMatriculas
+ * @param {Object} req - Objeto de petición HTTP.
+ * @param {Object} res - Objeto de respuesta HTTP.
+ * @returns {Promise<void>} Respuesta HTTP con las matrículas o un mensaje de error.
+ */
 exports.obtenerMatriculas = async (req, res) => {
     try {
         const matriculas = await alumnoDao.obtenerMatriculas();
@@ -26,17 +36,27 @@ exports.obtenerMatriculas = async (req, res) => {
             data: matriculas
         });
 
-        // Resuelve ante cualquier error
     } catch (error) {
+        // Resuelve ante cualquier error
         return res.status(500).json({
             ok: false,
             mensaje: "Error en el servidor al intentar obtener los alumnos registrados"
         });
     }
-
 };
 
-// Obtiene los datos de un alumno
+/**
+ * Obtiene los datos de un alumno mediante su matrícula.
+ *
+ * La matrícula se obtiene de los parámetros de la URL y posteriormente
+ * se consulta al DAO para recuperar la información del alumno.
+ *
+ * @async
+ * @function obtenerAlumno
+ * @param {Object} req - Objeto de petición HTTP.
+ * @param {Object} res - Objeto de respuesta HTTP.
+ * @returns {Promise<void>} Respuesta HTTP con los datos del alumno o un mensaje de error.
+ */
 exports.obtenerAlumno = async (req, res) => {
     try {
         const matricula = req.params.matricula;
@@ -66,8 +86,8 @@ exports.obtenerAlumno = async (req, res) => {
             data: alumno
         });
 
-        // Resuelve ante cualquier error
     } catch (error) {
+        // Resuelve ante cualquier error
         return res.status(500).json({
             ok: false,
             mensaje: "Error en el servidor al intentar obtener los datos del alumno"
@@ -75,7 +95,19 @@ exports.obtenerAlumno = async (req, res) => {
     }
 };
 
-//Obtiene el promedio de un alumno
+/**
+ * Obtiene el promedio ponderado de un alumno.
+ *
+ * Primero verifica que el alumno exista y que tenga experiencias educativas.
+ * Posteriormente construye una instancia de la clase Alumno para utilizar
+ * su propiedad promedio y realizar el cálculo correspondiente.
+ *
+ * @async
+ * @function obtenerPromedio
+ * @param {Object} req - Objeto de petición HTTP.
+ * @param {Object} res - Objeto de respuesta HTTP.
+ * @returns {Promise<void>} Respuesta HTTP con el promedio del alumno o un mensaje de error.
+ */
 exports.obtenerPromedio = async (req, res) => {
     try {
         const matricula = req.params.matricula;
@@ -88,10 +120,10 @@ exports.obtenerPromedio = async (req, res) => {
             });
         }
 
-        // Validacion de existencia de alumno existente
+        // Validacion de existencia de alumno
         const alumno = await alumnoDao.obtenerAlumno(matricula);
 
-        // en caso de no haber alumno 
+        // En caso de no haber alumno
         if (!alumno) {
             return res.status(404).json({
                 ok: false,
@@ -100,18 +132,18 @@ exports.obtenerPromedio = async (req, res) => {
         }
 
         // Validacion de alumno tenga experiencias
-        if (!alumno.experiencias || alumno.experiencias.length === 0) {            
+        if (!alumno.experiencias || alumno.experiencias.length === 0) {
             return res.status(404).json({
                 ok: false,
-                mensaje: `No hay experiencias para calcular promedio`
+                mensaje: "No hay experiencias para calcular promedio"
             });
         }
-        
+
         // Construye un alumno con los datos
         const alumnoConstruido = new Alumno(
             alumno.matricula,
             alumno.nombre,
-            alumno.experiencias || [] // En caso de undefined devuelve un arreglo vacio(consistencia de datos)
+            alumno.experiencias || []
         );
 
         // Obtencion del promedio del alumno construido
@@ -124,8 +156,8 @@ exports.obtenerPromedio = async (req, res) => {
             data: promedio
         });
 
-        // Resolucion en caso de error
     } catch (error) {
+        // Resolucion en caso de error
         return res.status(500).json({
             ok: false,
             mensaje: "Error en el servidor al intentar obtener los datos del alumno"
@@ -133,10 +165,21 @@ exports.obtenerPromedio = async (req, res) => {
     }
 };
 
-// Guarda los datos de un alumno
+/**
+ * Guarda los datos de un alumno.
+ *
+ * Si el alumno ya existe, actualiza sus datos. En caso contrario,
+ * crea un nuevo registro en el almacenamiento.
+ *
+ * @async
+ * @function guardarAlumno
+ * @param {Object} req - Objeto de petición HTTP con los datos del alumno en el cuerpo.
+ * @param {Object} res - Objeto de respuesta HTTP.
+ * @returns {Promise<void>} Respuesta HTTP indicando si el alumno fue creado o actualizado.
+ */
 exports.guardarAlumno = async (req, res) => {
     try {
-        const { matricula, nombre } = req.body; // Contruccion variables con parametros de body
+        const { matricula, nombre } = req.body;
 
         // Validación de matricula y nombre requeridos/obligatorios
         if (!matricula || !nombre) {
@@ -159,7 +202,7 @@ exports.guardarAlumno = async (req, res) => {
 
         const alumnoExistente = await alumnoDao.obtenerAlumno(matricula);
 
-        // Validacion existente se sobreescribe los datos secundarios(todos excepto matricula)
+        // Si el alumno existe, se sobreescriben los datos secundarios
         if (alumnoExistente) {
             const alumnoActualizado = await alumnoDao.actualizarDatos(req.body);
 
@@ -181,15 +224,16 @@ exports.guardarAlumno = async (req, res) => {
                 ok: true,
                 mensaje: "Alumno agregado correctamente"
             });
-        } else { //Devolucion de creacion fallida
+        } else {
+            // Devolucion de creacion fallida
             return res.status(201).json({
                 ok: true,
                 mensaje: "Alumno no se pudo agregar"
             });
         }
 
-        // Resolucion en caso de error
     } catch (error) {
+        // Resolucion en caso de error
         return res.status(500).json({
             ok: false,
             mensaje: "Error en el servidor al guardar los datos del alumno"
@@ -197,7 +241,18 @@ exports.guardarAlumno = async (req, res) => {
     }
 };
 
-// Elimina un alumno
+/**
+ * Elimina un alumno mediante su matrícula.
+ *
+ * Primero verifica que la matrícula haya sido proporcionada y que
+ * el alumno exista. Después solicita al DAO la eliminación del registro.
+ *
+ * @async
+ * @function eliminarAlumno
+ * @param {Object} req - Objeto de petición HTTP.
+ * @param {Object} res - Objeto de respuesta HTTP.
+ * @returns {Promise<void>} Respuesta HTTP indicando si el alumno fue eliminado.
+ */
 exports.eliminarAlumno = async (req, res) => {
     try {
         const matricula = req.params.matricula;
@@ -217,7 +272,7 @@ exports.eliminarAlumno = async (req, res) => {
             // El código HTTP 404 indica elemento no encontrado
             return res.status(404).json({
                 ok: false,
-                mensaje: `La matricula no se encuentra registrada`
+                mensaje: "La matricula no se encuentra registrada"
             });
         }
 
@@ -230,15 +285,16 @@ exports.eliminarAlumno = async (req, res) => {
                 ok: true,
                 mensaje: "Alumno eliminado correctamente"
             });
-        } else { //Devolucion de eliminacion fallida
+        } else {
+            // Devolucion de eliminacion fallida
             return res.status(201).json({
                 ok: true,
                 mensaje: "Alumno no se pudo eliminar"
             });
         }
 
-        // Resolucion en caso de error
     } catch (error) {
+        // Resolucion en caso de error
         return res.status(500).json({
             ok: false,
             mensaje: "Error en el servidor al eliminar el alumno"

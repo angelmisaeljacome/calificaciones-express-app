@@ -1,6 +1,18 @@
+/**
+ * Funciones para eliminar alumnos y experiencias educativas
+ * desde la interfaz de usuario.
+ *
+ * @module scriptBajas
+ */
+
 import { pintarMatriculas, verDatosAlumno } from './scriptConsulta.js';
 
-// Agrega los event a los botones
+/**
+ * Agrega los eventos a los botones de eliminación.
+ *
+ * @function
+ * @returns {void}
+ */
 document.addEventListener("DOMContentLoaded", () => {
     const btnEliminarAlumno = document.getElementById("boton-eliminar-alumno");
     const btnEliminarExperiencia = document.getElementById("boton-eliminar-experiencia");
@@ -15,8 +27,14 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Elimina un alumno por completo
- * @returns usado para detener la ejecucucion de la funcion
+ * Elimina un alumno por completo.
+ *
+ * Obtiene la matrícula del alumno seleccionado en la tabla
+ * y envía una petición DELETE al servidor.
+ *
+ * @async
+ * @function eliminarAlumno
+ * @returns {Promise<void>} Finaliza la ejecución de la función.
  */
 async function eliminarAlumno() {
     const filaSeleccionada = document.querySelector("#tabla-alumnos tbody tr.selected");
@@ -52,8 +70,14 @@ async function eliminarAlumno() {
 }
 
 /**
- * Elimina una experiencia educativa de un alumno
- * @returns usado para detener la ejecucucion de la funcion
+ * Elimina una experiencia educativa de un alumno.
+ *
+ * Obtiene la experiencia seleccionada en la tabla y la matrícula
+ * del alumno para enviar una petición DELETE al servidor.
+ *
+ * @async
+ * @function eliminarExperiencia
+ * @returns {Promise<void>} Finaliza la ejecución de la función.
  */
 async function eliminarExperiencia() {
     const filaSeleccionada = document.querySelector("#tabla-experiencias-cursadas tbody tr.selected");
@@ -89,17 +113,20 @@ async function eliminarExperiencia() {
 }
 
 /**
- * Limpia los inputs de datos, promedio y la tabla de experiencias
+ * Limpia los campos de datos personales, promedio
+ * y la tabla de experiencias educativas.
+ *
+ * @function limpiarCampos
+ * @returns {void} No devuelve ningún valor.
  */
-function limpiarCampos(){
-    //Campos de datos personales
+function limpiarCampos() {
+    // Campos de datos personales
     document.getElementById("nombre-alumno").value = '';
     document.getElementById("input-matricula").value = '';
 
-    //Promedio
+    // Promedio
     document.getElementById("promedio").textContent = '--';
 
-    //Tabla de experiencias
+    // Tabla de experiencias
     document.querySelector("#tabla-experiencias-cursadas tbody").innerHTML = "";
-
 }

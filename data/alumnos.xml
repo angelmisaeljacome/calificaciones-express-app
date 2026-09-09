@@ -126,42 +126,6 @@
     </experiencias>
   </alumno>
   <alumno>
-    <matricula>S24013378</matricula>
-    <nombre>Carlos Eduardo Martinez Ruiz</nombre>
-    <experiencias>
-      <experiencia>
-        <nombre>LENGUA I</nombre>
-        <creditos>4</creditos>
-        <calificacion>7</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>PENSAMIENTO CRITICO</nombre>
-        <creditos>4</creditos>
-        <calificacion>8</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>MATEMATICAS PARA LAS TECNOLOGIAS DE LA INFORMACION</nombre>
-        <creditos>8</creditos>
-        <calificacion>7</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>ALGEBRA LINEAL</nombre>
-        <creditos>8</creditos>
-        <calificacion>9</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>PROGRAMACION</nombre>
-        <creditos>9</creditos>
-        <calificacion>8</calificacion>
-      </experiencia>
-      <experiencia>
-        <nombre>BASES DE DATOS RELACIONALES</nombre>
-        <creditos>9</creditos>
-        <calificacion>9</calificacion>
-      </experiencia>
-    </experiencias>
-  </alumno>
-  <alumno>
     <matricula>S24013379</matricula>
     <nombre>Sofia Ramirez Torres</nombre>
     <experiencias>
@@ -527,6 +491,58 @@
         <nombre>ALGORITMOS Y PROGRAMACION</nombre>
         <creditos>9</creditos>
         <calificacion>10</calificacion>
+      </experiencia>
+    </experiencias>
+  </alumno>
+  <alumno>
+    <matricula>S24013378</matricula>
+    <nombre>Carlos Eduardo Martinez Ruiz</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>LENGUA I</nombre>
+        <creditos>4</creditos>
+        <calificacion>7</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PENSAMIENTO CRITICO</nombre>
+        <creditos>4</creditos>
+        <calificacion>8</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>MATEMATICAS PARA LAS TECNOLOGIAS DE LA INFORMACION</nombre>
+        <creditos>8</creditos>
+        <calificacion>7</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>ALGEBRA LINEAL</nombre>
+        <creditos>8</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>PROGRAMACION</nombre>
+        <creditos>9</creditos>
+        <calificacion>8</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>BASES DE DATOS RELACIONALES</nombre>
+        <creditos>9</creditos>
+        <calificacion>9</calificacion>
+      </experiencia>
+      <experiencia>
+        <nombre>UX</nombre>
+        <creditos>4</creditos>
+        <calificacion>7</calificacion>
+      </experiencia>
+    </experiencias>
+  </alumno>
+  <alumno>
+    <matricula>S24013000</matricula>
+    <nombre>Carlos</nombre>
+    <experiencias>
+      <experiencia>
+        <nombre>UX</nombre>
+        <creditos>4</creditos>
+        <calificacion>7</calificacion>
       </experiencia>
     </experiencias>
   </alumno>
