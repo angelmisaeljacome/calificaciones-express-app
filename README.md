@@ -78,15 +78,5 @@ node app.js
 
 ```
 
+4. Abrir la aplicación en el navegador en la dirección y puerto configurados en `app.js` (por ejemplo, `http://localhost:3000`).
 
-4. Abre la aplicación en tu navegador en la dirección y puerto configurados en `app.js` (por ejemplo, `http://localhost:3000`).
-
-### Generar documentación JSDoc (opcional)
-
-```bash
-npx jsdoc -c jsdoc.json
-```
-
-¿Quieres que revisemos el puerto exacto o los scripts de `package.json` si están dentro del `.zip` para afinar aún más la sección de ejecución?
-
-```
