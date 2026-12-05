@@ -1,6 +1,3 @@
-Aquí tienes el `README.md` listo para copiar y pegar, incluyendo la sección de **Requisitos y Ejecución** basada en la estructura del proyecto (`calificaciones-express-app`):
-
-```markdown
 # Sistema de Gestión de Calificaciones (`calificaciones-express-app`)
 
 Aplicación web desarrollada con **Node.js** y **Express** para la gestión de alumnos, experiencias educativas y calificaciones, estructurada en capas de clases de dominio, controladores, DAOs y persistencia en **XML**[cite: 2].
